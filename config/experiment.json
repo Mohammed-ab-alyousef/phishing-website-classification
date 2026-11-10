@@ -1,0 +1,14 @@
+{
+  "status": "planned_not_trained",
+  "target": "y",
+  "positive_label": "yes",
+  "excluded_features": ["duration"],
+  "models": ["logistic_regression", "support_vector_machine", "decision_tree"],
+  "seed": 42,
+  "split": {"train": 0.6, "validation": 0.2, "test": 0.2, "group_identical_predictors": true},
+  "cv": {"kind": "StratifiedGroupKFold", "n_splits": 5, "shuffle": true},
+  "primary_metric": "average_precision",
+  "threshold_metric": "f1",
+  "test_policy": "frozen_finalists_once",
+  "temporal_sensitivity": "planned_separate_experiment"
+}

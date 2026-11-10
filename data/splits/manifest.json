@@ -1,0 +1,67 @@
+﻿{
+    "source_rows":  41188,
+    "source_columns":  21,
+    "candidate_predictors":  [
+                                 "age",
+                                 "job",
+                                 "marital",
+                                 "education",
+                                 "default",
+                                 "housing",
+                                 "loan",
+                                 "contact",
+                                 "month",
+                                 "day_of_week",
+                                 "campaign",
+                                 "pdays",
+                                 "previous",
+                                 "poutcome",
+                                 "emp.var.rate",
+                                 "cons.price.idx",
+                                 "cons.conf.idx",
+                                 "euribor3m",
+                                 "nr.employed"
+                             ],
+    "target":  "y",
+    "excluded":  [
+                     "duration"
+                 ],
+    "seed":  42,
+    "method":  "SHA256 ordered, predictor-group stratified approximate 60/20/20; mixed-label groups form a separate stratum",
+    "source_sha256":  "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+    "split_sha256":  {
+                         "train":  "37403848624a9f76699876f2f827e0c00202796523ac47f1d954bca787bcabf4",
+                         "validation":  "60644dd08a7614a5271dadb5e6973e82d08c4137c472fbb1bbf45c6a75509b45",
+                         "test":  "e50eb56a2c498500bb9841ebd1ee028ffb23cd334e1d7af8125cf327cc181c24"
+                     },
+    "partitions":  {
+                       "train":  {
+                                     "rows":  24712,
+                                     "yes":  2783,
+                                     "no":  21929,
+                                     "groups":  23488
+                                 },
+                       "validation":  {
+                                          "rows":  8239,
+                                          "yes":  929,
+                                          "no":  7310,
+                                          "groups":  7862
+                                      },
+                       "test":  {
+                                    "rows":  8237,
+                                    "yes":  928,
+                                    "no":  7309,
+                                    "groups":  7817
+                                }
+                   },
+    "unique_predictor_groups":  39167,
+    "checks":  [
+                   "all source rows assigned exactly once",
+                   "identical predictor groups never cross partitions",
+                   "valid yes/no target",
+                   "19 inputs plus target",
+                   "duration excluded",
+                   "CSV round-trip counts verified"
+               ],
+    "trained":  false
+}

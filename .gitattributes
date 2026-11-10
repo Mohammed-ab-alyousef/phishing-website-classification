@@ -1,0 +1,7 @@
+* text=auto
+*.csv text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+data/raw/*.csv -text
+data/processed/*.csv -text
+data/splits/*.csv -text

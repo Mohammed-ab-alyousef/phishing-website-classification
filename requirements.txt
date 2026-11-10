@@ -1,0 +1,12 @@
+# Planned Python notebook environment; freeze exact versions after verification.
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn
+imbalanced-learn
+statsmodels
+joblib
+jupyterlab
+ipykernel
