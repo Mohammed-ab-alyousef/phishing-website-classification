@@ -5,7 +5,7 @@ These are outlines for future implementation, not completed notebooks.
 | Notebook | Content |
 |---|---|
 | 00_project_overview.ipynb | Problem, objectives, source, dictionary, model families, reproducibility |
-| 01_eda_and_quality.ipynb | Distributions, class imbalance, quality, sentinel/unknown values, duplicates |
+| 01_eda_and_quality.ipynb | Distributions, class imbalance, quality, -1 sentinels, class balance and source limitations, duplicates |
 | 02_preprocessing.ipynb | Cleaning, encoding, scaling, outliers, engineering, imbalance comparisons |
 | 03_feature_selection.ipynb | Filters, wrappers, RFE, embedded selection, PCA, stability and cost |
 | 04_logistic_regression.ipynb | Baseline, regularization, solvers, interpretation, tuning |

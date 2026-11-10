@@ -1,25 +1,25 @@
-# Frozen evaluation protocol
+# Evaluation protocol — balanced phishing benchmark
 
-## Main educational comparison
+## Dataset acceptance
 
-Use seed 42. Group by a SHA-256 hash of the 19 original predictor values, excluding duration and target. Identical predictors stay together, even if targets conflict. Allocate groups reproducibly within group-level label strata to approximately 60/20/20. Keep source-row identifiers and group IDs as metadata only. This is a reproducible group-stratified split, not a claim that client identities are known: no client identifier exists.
+Accept two-class data only when each class is between 40% and 60% of the original selected published file. Current counts: 27,998 legitimate and 30,647 phishing, 58,645 total. Every saved split must also meet that range. Balancing is not a guarantee against model bias; inspect precision/recall/F1 for each class and source-related artifacts.
 
-Before training, verify row coverage, disjoint row IDs, disjoint predictor groups, no duration in predictors, valid binary labels and sensible class counts. Save exact counts and hashes. Do not delete the 12 duplicate records without investigating their meaning.
+## Split and leakage prevention
 
-Use StratifiedGroupKFold on training groups for selection, tuning and preprocessing comparisons. All learned operations (imputation, scalers, encoders, PCA, selectors, resampling) belong inside the CV pipeline. A wrapper/selector's internal CV must also respect grouping and preprocessing boundaries; otherwise label that result exploratory rather than unbiased. Derive missing-value strategies from training information.
+Seed 42. Hash the numeric 111-feature vector, excluding the target, into a group ID. Identical vectors stay in one partition, including conflicting labels. Hash-order groups within class strata and a separate mixed-label stratum to approximate 60/20/20. All source records are retained and assigned once. See manifest.json for exact counts and hashes. Source-row and group IDs are metadata only.
 
-## Selection rule
+Use StratifiedGroupKFold (5 folds) on training data. Pass group IDs explicitly. Fit sentinel handling decisions, imputation, scaling, encoders where applicable, PCA, feature selectors and samplers within the relevant training fold. Wrapper/internal selection CV must respect groups and fit preprocessing within its own training boundaries; otherwise label those results exploratory. No preprocessing is fitted yet.
 
-Primary tuning metric: average precision (the sklearn summary of the precision–recall curve; report the definition). Secondary: F1, recall, precision, ROC-AUC, balanced accuracy and runtime. Do not pick a model by accuracy alone.
+Sentinel handling and external-service feature availability require an audit before modeling. There is no reliable full date or domain ID, so chronological/domain holdouts are not possible from this feature-only file. Report this limitation and reserve external/newer benchmark testing as future work.
 
-After training-CV tuning, fit each family's finalist on training and choose its F1-maximizing threshold on validation only. Rank model families by development CV average precision, use validation F1 as supporting evidence, and prefer a simpler/faster model for practically similar scores. Record and freeze the winner and all thresholds before viewing test predictions. Evaluate the three frozen finalists on test once for the report, without changing the selected winner based on test rankings. Initial final evaluation retains training-only fitted models so validation thresholds apply to the same fitted predictors. Later deployment refitting on train+validation requires out-of-fold calibration/threshold selection and a separately documented protocol.
+## Three finalists and winner
 
-Use the same folds and recorded search budgets for fair comparisons. Nested CV and bootstrap uncertainty are optional bounded robustness analyses. Never resample validation or test. Permutation importance on validation supports design choices; test explanations happen after freezing and must not prompt retuning.
+Only Logistic Regression, SVM and Decision Tree enter the official ranking. DummyClassifier is a baseline. Primary training-CV tuning metric: average precision; report accuracy, balanced accuracy, precision/recall/F1 per class, ROC-AUC, average precision, confusion matrices and runtime. Add log loss/Brier/calibration when valid probabilities exist.
 
-## Chronological sensitivity experiment
+Tune on training CV, fit a finalist per family on training, select each threshold by validation F1, then freeze all configurations, thresholds and the winner before test evaluation. Winner is based on development CV average precision with validation F1 as supporting evidence, and simplicity/runtime for practically similar performance. Evaluate all three frozen finalists once on test and report results without choosing a new winner from test scores. Keep the same fitted models when applying validation-selected thresholds. Any later deployment refit needs a separate out-of-fold threshold/calibration protocol.
 
-The source is ordered by date but supplies no complete per-record date. Reserve the final approximately 20% of ordered records as future-period holdout and earlier records for development in a separate experiment. Use forward/blocked validation, report actual class distributions and repeated predictor groups, and document any boundary-group exclusion. Month alone is not a complete timestamp. This experiment estimates order-based temporal robustness, not an exact date-based deployment evaluation. Keep its artifacts and conclusions separate from the main randomized educational comparison.
+No mandatory rebalancing for this near-balanced benchmark. Under/oversampling, SMOTE and class weighting are bounded comparisons or explicitly artificial-imbalance teaching experiments on training only. Never resample validation/test. Calibrate the full preprocessing+model pipeline within calibration folds.
 
-## Artifacts
+## Verification and reporting
 
-Store configuration, split manifest, source SHA-256, seeds, environment versions, search results, selection decisions and final metrics. Model files contain the whole fitted pipeline. Exclude local credentials and large binary model artifacts from Git.
+Preparation script validates source shape, numeric schema, label codes, overall/split balance, row coverage and disjoint predictor groups. Save configurations, CV fold assignments, library versions, time, feature count and selection decisions. Heavy wrapper/kernel experiments can use documented training-only subsets; official finalists use the agreed full training partition.

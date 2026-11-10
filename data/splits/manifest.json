@@ -1,67 +1,120 @@
-﻿{
-    "source_rows":  41188,
-    "source_columns":  21,
-    "candidate_predictors":  [
-                                 "age",
-                                 "job",
-                                 "marital",
-                                 "education",
-                                 "default",
-                                 "housing",
-                                 "loan",
-                                 "contact",
-                                 "month",
-                                 "day_of_week",
-                                 "campaign",
-                                 "pdays",
-                                 "previous",
-                                 "poutcome",
-                                 "emp.var.rate",
-                                 "cons.price.idx",
-                                 "cons.conf.idx",
-                                 "euribor3m",
-                                 "nr.employed"
-                             ],
-    "target":  "y",
-    "excluded":  [
-                     "duration"
-                 ],
-    "seed":  42,
-    "method":  "SHA256 ordered, predictor-group stratified approximate 60/20/20; mixed-label groups form a separate stratum",
-    "source_sha256":  "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
-    "split_sha256":  {
-                         "train":  "37403848624a9f76699876f2f827e0c00202796523ac47f1d954bca787bcabf4",
-                         "validation":  "60644dd08a7614a5271dadb5e6973e82d08c4137c472fbb1bbf45c6a75509b45",
-                         "test":  "e50eb56a2c498500bb9841ebd1ee028ffb23cd334e1d7af8125cf327cc181c24"
-                     },
-    "partitions":  {
-                       "train":  {
-                                     "rows":  24712,
-                                     "yes":  2783,
-                                     "no":  21929,
-                                     "groups":  23488
-                                 },
-                       "validation":  {
-                                          "rows":  8239,
-                                          "yes":  929,
-                                          "no":  7310,
-                                          "groups":  7862
-                                      },
-                       "test":  {
-                                    "rows":  8237,
-                                    "yes":  928,
-                                    "no":  7309,
-                                    "groups":  7817
-                                }
-                   },
-    "unique_predictor_groups":  39167,
-    "checks":  [
-                   "all source rows assigned exactly once",
-                   "identical predictor groups never cross partitions",
-                   "valid yes/no target",
-                   "19 inputs plus target",
-                   "duration excluded",
-                   "CSV round-trip counts verified"
-               ],
-    "trained":  false
+{
+  "dataset": "Phishing Websites Dataset — published small variant",
+  "source_rows": 58645,
+  "candidate_predictors": 111,
+  "target": "phishing",
+  "labels": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "class_counts": {
+    "0": 27998,
+    "1": 30647
+  },
+  "seed": 42,
+  "method": "SHA256 predictor groups, target-stratified approximate 60/20/20; mixed-label groups kept together",
+  "source_sha256": "2252b0d69252301880b1c87fe34b4f7fa646edaab67e3fc16f7779245085a492",
+  "split_sha256": {
+    "train": "ea51c7af9562ea78bf835170133f7676fec91b1e512ea338e21a770f773e134c",
+    "validation": "f41595c02507f22bfdbab8cebfc0e31994b9590f34f7dc84586f2c6fb36ab7c8",
+    "test": "9726f783eb3988f11d1c89c98f791184ff187bdeb0b458323a714eb8953ba1a9"
+  },
+  "partitions": {
+    "train": {
+      "rows": 35187,
+      "legitimate": 16799,
+      "phishing": 18388,
+      "groups": 34402
+    },
+    "validation": {
+      "rows": 11730,
+      "legitimate": 5600,
+      "phishing": 6130,
+      "groups": 11469
+    },
+    "test": {
+      "rows": 11728,
+      "legitimate": 5599,
+      "phishing": 6129,
+      "groups": 11528
+    }
+  },
+  "unique_predictor_groups": 57399,
+  "extra_exact_duplicate_rows": 1240,
+  "blank_cells": 0,
+  "columns_with_minus_one": [
+    "qty_dot_directory",
+    "qty_hyphen_directory",
+    "qty_underline_directory",
+    "qty_slash_directory",
+    "qty_questionmark_directory",
+    "qty_equal_directory",
+    "qty_at_directory",
+    "qty_and_directory",
+    "qty_exclamation_directory",
+    "qty_space_directory",
+    "qty_tilde_directory",
+    "qty_comma_directory",
+    "qty_plus_directory",
+    "qty_asterisk_directory",
+    "qty_hashtag_directory",
+    "qty_dollar_directory",
+    "qty_percent_directory",
+    "directory_length",
+    "qty_dot_file",
+    "qty_hyphen_file",
+    "qty_underline_file",
+    "qty_slash_file",
+    "qty_questionmark_file",
+    "qty_equal_file",
+    "qty_at_file",
+    "qty_and_file",
+    "qty_exclamation_file",
+    "qty_space_file",
+    "qty_tilde_file",
+    "qty_comma_file",
+    "qty_plus_file",
+    "qty_asterisk_file",
+    "qty_hashtag_file",
+    "qty_dollar_file",
+    "qty_percent_file",
+    "file_length",
+    "qty_dot_params",
+    "qty_hyphen_params",
+    "qty_underline_params",
+    "qty_slash_params",
+    "qty_questionmark_params",
+    "qty_equal_params",
+    "qty_at_params",
+    "qty_and_params",
+    "qty_exclamation_params",
+    "qty_space_params",
+    "qty_tilde_params",
+    "qty_comma_params",
+    "qty_plus_params",
+    "qty_asterisk_params",
+    "qty_hashtag_params",
+    "qty_dollar_params",
+    "qty_percent_params",
+    "params_length",
+    "tld_present_params",
+    "qty_params",
+    "domain_spf",
+    "asn_ip",
+    "time_domain_activation",
+    "time_domain_expiration",
+    "qty_ip_resolved",
+    "ttl_hostname",
+    "qty_redirects",
+    "url_google_index",
+    "domain_google_index"
+  ],
+  "checks": [
+    "all source rows assigned once",
+    "predictor groups disjoint",
+    "40-60% balance overall and in every split",
+    "numeric schema and binary target validated",
+    "source preserved"
+  ],
+  "trained": false
 }

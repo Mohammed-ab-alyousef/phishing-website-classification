@@ -6,16 +6,20 @@ The approved project is binary classification with Logistic Regression, SVM and 
 
 Each notebook follows the lab style: objectives, concept and motivation, data/inputs, ready-made library implementation, table/figure, interpretation, decision, limitations and takeaway questions. Experiments must state their sample size, split, metric, seed, runtime and whether they are exploratory.
 
+## Dataset-specific adaptation
+
+Current source is the near-balanced 58,645-row phishing benchmark (111 numeric predictors; target phishing=0/1). The previous bank dataset is superseded. Raw category encoding, event aggregation and deliberately imbalanced data are labeled synthetic teaching examples only. Do not force SMOTE or categorical transformations onto every predictor. Feature-engineering candidates: component-presence/sentinel flags, meaningful count/length ratios, selected interactions; derive denominators safely. Original labels and values remain unchanged. No full timestamps/domain IDs are supplied.
+
 ## Lab 2 — Data preparation
 
-- Data dictionary, shape, dtypes, distributions, quality dimensions and raw-data preservation.
-- Review impossible values, blanks, unknown categories, duplicates and duration availability.
+- Data dictionary, shape, dtypes, distributions, class balance, quality dimensions and raw-data preservation.
+- Review impossible values, -1 sentinels, blanks, duplicates, source collection differences and external-feature availability.
 - CSV/SQLite round trip as a formatting demonstration.
-- Compare unknown-as-category against missing-category imputation; mean/median/KNN imputation where meaningful. Artificial missingness only in explicitly labeled demonstrations.
+- Interpret -1 per field; compare justified missingness/sentinel strategies and mean/median/KNN imputation where meaningful. Raw-category encoding and artificial missingness only in explicitly labeled demonstrations.
 - IQR and DBSCAN flags, human review table, compare justified treatments; no automatic deletion of plausible records.
 - Equal-width/equal-frequency binning and smoothing by mean/median/boundary; regression smoothing as visualization rather than changing the target.
 - Random versus stratified prototyping samples; use training-only subsets.
-- Meaningful feature engineering: prior-contact flag, sentinel-aware pdays, age bands, contact-count bands, loan combinations and selected interactions.
+- Meaningful feature engineering: absent-component flags, ratios of URL/component lengths or symbol counts, and selected interactions. No bank-specific features apply.
 - Decomposition/aggregation: explain the lack of full dates and client/event IDs. Use an isolated simulated example if needed; do not fabricate project observations.
 - Raw/MinMax/Standard/Robust scaling; label versus one-hot encoding; unknown-category handling.
 - Dummy baseline and accuracy paradox; under/oversampling, SMOTE/SMOTENC, partial ratios, combined sampling, class weights and threshold tuning. SMOTENC must mark all categorical/binary features correctly and run after appropriate numeric imputation/scaling, before final one-hot encoding. Plain SMOTE on one-hot columns is an educational limitation experiment.

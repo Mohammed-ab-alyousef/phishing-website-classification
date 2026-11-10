@@ -1,90 +1,76 @@
-# Bank Marketing Classification
+# Phishing Website Classification
 
-مشروع تعلم آلة لتوقّع اشتراك العميل في وديعة بنكية، مع مقارنة ثلاثة نماذج واختيار الأفضل بطريقة قابلة للتفسير وإعادة الإنتاج.
+مشروع تصنيف المواقع إلى مواقع سليمة ومواقع تصيّد، مع مقارنة Logistic Regression وSVM وDecision Tree واختيار الأفضل وفق تقييم موحد.
 
-**الحالة الحالية:** إعداد المشروع والبيانات وخطة التجارب. لم تُدرّب النماذج بعد، ولا توجد نتائج أداء مزعومة.
+**الحالة:** البيانات والتقسيم والتوثيق جاهزة؛ لم يبدأ تدريب النماذج. استُبدلت بيانات Bank Marketing لأنها لا تحقق شرط المستخدم لتقارب الفئات. النسخة السابقة محفوظة في تاريخ Git فقط.
 
-## المشكلة والهدف
+## Dataset and verified balance
 
-Binary classification of term-deposit subscription at the current campaign contact: `y=yes` is the positive class and `y=no` is the negative class. Predict without using the duration of the current call. `campaign` includes the current contact, so this is not a forecast before the whole campaign begins.
+Downloaded from [Kaggle](https://www.kaggle.com/datasets/ashiksanyo/phishing-websites-dataset). We use the publisher's **dataset_small.csv** variant, not dataset_full.csv. Despite the filename, it has **58,645 records and 111 predictors** plus the target.
 
-## البيانات
+| Label | Meaning | Records | Share |
+|---|---|---:|---:|
+| 0 | Legitimate website | 27,998 | 47.74% |
+| 1 | Phishing website | 30,647 | 52.26% |
 
-- Kaggle download: https://www.kaggle.com/datasets/henriqueyamahata/bank-marketing
-- Original source: https://archive.ics.uci.edu/dataset/222/bank+marketing
-- File: `bank-additional-full.csv`; 41,188 records, 20 original predictors and one target.
-- Working copy: 19 original predictors after excluding `duration`; target remains yes/no.
-- Original class counts: no=36,548; yes=4,640 (about 11.3% positive).
-- `unknown` represents unavailable categorical information; `pdays=999` means no prior contact.
-- Source rows are chronological (May 2008–November 2010). Preserve their order in the raw file.
+The file meets the approved 40–60% class-share range **as published**. We did not create the balance by duplicating records or resampling the downloaded file. The publisher prepared this benchmark variant from selected collections; its prevalence should not be represented as the live internet's prevalence. Balance reduces majority-class dominance but does not guarantee unbiased or accurate predictions.
 
-## النماذج الثلاثة المعتمدة
+## Features and preparation
 
-| Model family | Planned experiments | Interpretation |
-|---|---|---|
-| Logistic Regression | L1/L2/Elastic Net, C, solver, class weights, thresholds, interaction features | Coefficients, odds ratios, calibration |
-| Support Vector Machine | LinearSVC, SVC linear/RBF/poly/sigmoid, C/gamma/degree, scalable solvers | Margins, support vectors, permutation importance |
-| Decision Tree | Gini/entropy, max depth, minimum leaf size, pre/post pruning | Tree diagram, if–then rules, decision path |
+All source predictors are numeric counts, lengths, indicators or externally derived measurements. Examples: length_url, qty_dot_url, domain_length, domain_in_ip, email_in_url, time_response, time_domain_activation, tls_ssl_certificate, qty_redirects, and url_shortened. Features describe URL/domain/directory/file/parameter properties, DNS and external services.
 
-DummyClassifier is an evaluation baseline, not a fourth competing model. Other algorithms mentioned by the labs are optional educational comparisons, outside the official three-model ranking unless scope is explicitly expanded.
+The project predicts from these **precomputed features**; it does not yet extract them from a newly entered URL. External features must be available at prediction time and will be audited. No raw malicious page needs to be opened.
 
-## تقسيم البيانات والتقييم
+Inspection found no blank cells, but -1 values occur in several predictors. Investigate their meaning per feature (absent URL component versus unavailable measurement) before choosing treatment; never interpret every -1 as an ordinary count or blindly impute all of them. Counts and detailed column profiles are in data/column-profile.csv and data/splits/manifest.json. There are **1,240 extra exact duplicate rows**; they are retained and grouped together when splitting.
 
-The default educational experiment uses approximately 60% training, 20% validation, 20% locked test data. Allocation is stratified by target at the predictor-group level with a reproducible seed (42). Identical predictor vectors are kept together, including when their labels differ. Exact counts are recorded in `data/splits/manifest.json`.
+## Official three-model comparison
 
-| Partition | Records | yes | no |
+| Model family | Experiments |
+|---|---|
+| Logistic Regression | L1/L2/Elastic Net, C, solvers, interactions, class weights, coefficients and odds ratios |
+| SVM | Linear/RBF/poly/sigmoid kernels, C/gamma/degree, support vectors, scalable solvers and calibration |
+| Decision Tree | Gini/entropy, depth and leaf constraints, pre/post pruning, rules and decision paths |
+
+DummyClassifier is a baseline only. Additional algorithms may appear as educational demonstrations, outside the official three-model ranking.
+
+## Frozen data split
+
+| Partition | Records | Legitimate (0) | Phishing (1) |
 |---|---:|---:|---:|
-| Training | 24,712 | 2,783 | 21,929 |
-| Validation | 8,239 | 929 | 7,310 |
-| Test | 8,237 | 928 | 7,309 |
+| Train | 35,187 | 16,799 | 18,388 |
+| Validation | 11,730 | 5,600 | 6,130 |
+| Test | 11,728 | 5,599 | 6,129 |
 
-Small differences from exact percentages preserve complete predictor groups.
+Approximately 60/20/20, seed 42, stratified at the identical-predictor-group level. Identical numeric predictor vectors stay together even if their labels differ. All three partitions meet the 40–60% requirement. Row IDs and group IDs are metadata, never predictors. The original source order is preserved in the raw file; no reliable temporal or domain identifier exists in this feature-only CSV, so no date/domain generalization claim is made.
 
-- Training: fit transformations and run five-fold stratified group CV for model/feature/hyperparameter experiments. Pass the stored group IDs to CV; never use them as predictors.
-- Validation: select thresholds and confirm finalists under a predefined rule.
-- Test: evaluate the frozen three finalists once, after decisions are fixed. No tuning from test results.
-- Select the winner by development CV average precision (PR-AUC summary), then validation F1 at a validation-chosen threshold; prefer simpler/faster models when differences are practically small. Report the winner's test results even if another finalist scores higher there.
-- Report precision, recall, F1, balanced accuracy, ROC-AUC, average precision, confusion matrices, calibration where probabilities exist, and training/inference time.
-- A separate chronological sensitivity experiment is planned. Random/group-stratified performance is not evidence of future-period generalization.
+Training uses five-fold StratifiedGroupKFold with preprocessing and feature selection inside training folds. Validation determines thresholds; test stays locked until finalists and the winner are frozen. Rank by CV average precision with validation F1 as supporting evidence, considering simplicity/runtime when scores are close. Report accuracy, balanced accuracy, precision, recall and F1 per class, confusion matrices, ROC-AUC, average precision and calibration when available. A majority-only classifier reaches just 52.26% accuracy on the full dataset.
 
-## محتوى المشروع
+## Repository layout
 
-```text
-data/raw/          Original Kaggle CSV, unchanged
-data/processed/    Working CSV without duration; no learned transforms
-data/splits/       Train/validation/test CSVs, group mapping, manifest
-config/            Experiment specification
-docs/              Full scope, lab mapping, data and evaluation decisions
-scripts/           Reproducible preparation
-notebooks/         Ordered notebook plan; implementation pending
-reports/           Result table definitions and later figures/report
-models/            Later saved complete pipelines (ignored by Git)
-```
+- data/raw/dataset_small.csv — unchanged Kaggle file.
+- data/processed/phishing-project.csv — normalized line endings; source values retained, no learned transformations.
+- data/splits/ — frozen train/validation/test CSVs, row mapping, source and split hashes.
+- data/preview-10-records.csv — five records from each class for viewing, not a representative training sample.
+- docs/PROJECT_SCOPE.md — full lab-based experimental scope.
+- docs/EVALUATION.md — evaluation protocol and limitations.
+- docs/DATA_SOURCE.md — provenance, feature interpretation and attribution.
+- config/experiment.json — three-model specification and metrics.
+- scripts/prepare-data.mjs — reproducible preparation and balance checks.
+- notebooks/ — ordered notebook implementation plan.
+- reports/ and models/ — future outputs, currently untrained.
 
-## خطوات التنفيذ
+## Reproduce preparation
 
-1. Understand the target, inspect data, document quality decisions.
-2. Audit and reproduce the frozen data split.
-3. Build leakage-free preprocessing and a majority baseline.
-4. Compare preprocessing, imbalance handling, and feature-selection methods inside training CV.
-5. Tune each of the three model families fairly with documented budgets.
-6. Freeze finalists and thresholds; evaluate once on the held-out test set.
-7. Explain predictions, save the complete pipeline, and write conclusions.
+From the repository root with Node.js installed, run: node scripts/prepare-data.mjs
 
-See [full scope](docs/PROJECT_SCOPE.md), [evaluation protocol](docs/EVALUATION.md), and [notebook guide](notebooks/README.md).
+Python notebooks will use requirements.txt. Pin verified environment versions after implementation. Preparation checks source schema, numeric values, binary labels, row coverage, disjoint predictor groups, and class balance in every partition. It does not fit scalers, selectors, samplers or classifiers.
 
-## إعادة تجهيز الملفات
+## Lab coverage
 
-From the repository root in PowerShell:
+Labs 2/3: quality, sentinel handling, scaling, feature engineering, filters/wrappers/RFE/embedded selection/PCA. Lab 5: SVM. Lab 6: Logistic Regression and transferable regularization/interaction concepts. Lab 7: Decision Trees. Regression and multi-class targets remain outside the main binary classification project. Since the source is already near-balanced and numerically encoded, artificial imbalance, raw-category encoding, and invented event logs are labeled demonstrations only.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/prepare-data.ps1
-```
+## Attribution
 
-This does not fit a model or learn transformations. Python libraries for the later notebooks are listed in `requirements.txt`; exact environment versions will be locked after the first verified training run.
+Vrbančič, G. (2020). Phishing Websites Dataset, version 1. Mendeley Data. DOI: [10.17632/72ptz43s9v.1](https://data.mendeley.com/datasets/72ptz43s9v/1), **CC BY 4.0** as listed by the original repository. Kaggle mirror metadata lists its license as Unknown; the original dataset license and attribution are retained here.
 
-## المصدر والترخيص
-
-Moro, S., Rita, P., & Cortez, P. (2014). Bank Marketing [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5K306
-
-UCI lists the dataset under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Retain attribution. Working-copy changes: duration excluded, comma delimiter, reproducible split metadata. Repository privacy does not replace the dataset attribution requirements. Original documentation is retained in `docs/source-data-dictionary.txt`. No university lab notebooks are redistributed here.
+Dataset paper: Vrbančič, G., Fister Jr, I., & Podgorelec, V. (2020). Datasets for phishing websites detection. Data in Brief, 33, 106438. https://doi.org/10.1016/j.dib.2020.106438

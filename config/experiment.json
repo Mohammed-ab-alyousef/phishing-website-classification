@@ -1,14 +1,33 @@
 {
   "status": "planned_not_trained",
-  "target": "y",
-  "positive_label": "yes",
-  "excluded_features": ["duration"],
-  "models": ["logistic_regression", "support_vector_machine", "decision_tree"],
+  "target": "phishing",
+  "positive_label": 1,
+  "excluded_features": [],
+  "models": [
+    "logistic_regression",
+    "support_vector_machine",
+    "decision_tree"
+  ],
   "seed": 42,
-  "split": {"train": 0.6, "validation": 0.2, "test": 0.2, "group_identical_predictors": true},
-  "cv": {"kind": "StratifiedGroupKFold", "n_splits": 5, "shuffle": true},
+  "split": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2,
+    "group_identical_predictors": true
+  },
+  "cv": {
+    "kind": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "shuffle": true
+  },
   "primary_metric": "average_precision",
   "threshold_metric": "f1",
   "test_policy": "frozen_finalists_once",
-  "temporal_sensitivity": "planned_separate_experiment"
+  "temporal_sensitivity": "unavailable_without_timestamp; external/domain validation requires additional data",
+  "dataset": "phishing_websites_published_small_variant",
+  "negative_label": 0,
+  "accepted_class_share_range": [
+    0.4,
+    0.6
+  ]
 }
