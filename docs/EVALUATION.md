@@ -8,7 +8,7 @@ Accept two-class data only when each class is between 40% and 60% of the origina
 
 Seed 42. Hash the numeric 111-feature vector, excluding the target, into a group ID. Identical vectors stay in one partition, including conflicting labels. Hash-order groups within class strata and a separate mixed-label stratum to approximate 60/20/20. All source records are retained and assigned once. See manifest.json for exact counts and hashes. Source-row and group IDs are metadata only.
 
-Use StratifiedGroupKFold (5 folds) on training data. Pass group IDs explicitly. Fit sentinel handling decisions, imputation, scaling, encoders where applicable, PCA, feature selectors and samplers within the relevant training fold. Wrapper/internal selection CV must respect groups and fit preprocessing within its own training boundaries; otherwise label those results exploratory. No preprocessing is fitted yet.
+Use StratifiedGroupKFold (5 folds) on training data. Pass group IDs explicitly. Fit sentinel handling decisions, imputation, scaling, encoders where applicable, PCA, feature selectors and samplers within the relevant training fold. Wrapper/internal selection CV must respect groups and fit preprocessing within its own training boundaries; otherwise label those results exploratory. Preprocessing has now been fitted inside the recorded grouped searches; final models and checksums are saved.
 
 Sentinel handling and external-service feature availability require an audit before modeling. There is no reliable full date or domain ID, so chronological/domain holdouts are not possible from this feature-only file. Report this limitation and reserve external/newer benchmark testing as future work.
 
@@ -23,3 +23,11 @@ No mandatory rebalancing for this near-balanced benchmark. Under/oversampling, S
 ## Verification and reporting
 
 Preparation script validates source shape, numeric schema, label codes, overall/split balance, row coverage and disjoint predictor groups. Save configurations, CV fold assignments, library versions, time, feature count and selection decisions. Heavy wrapper/kernel experiments can use documented training-only subsets; official finalists use the agreed full training partition.
+
+## Execution record
+
+The frozen-before-test decision is committed in 616932f. One-time final test results are in reports/final_evaluation.json. Full-data SVM uses LinearSVC or Nystroem+LinearSVC after bounded exact-kernel exploration; this budget choice was made before test access. No test-driven retuning followed.
+
+## Execution record
+
+The frozen-before-test decision is committed in 616932f. One-time final test results are in reports/final_evaluation.json. Full-data SVM uses LinearSVC or Nystroem+LinearSVC after bounded exact-kernel exploration; this budget choice was made before test access. No test-driven retuning followed.

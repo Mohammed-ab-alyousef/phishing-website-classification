@@ -1,0 +1,102 @@
+{
+  "status": "evaluated_once_after_freeze",
+  "frozen_document_sha256": "5cc739c1a5590088e0faa32fd89e5b8bfb4310ec29c6ed4ac1e1812869affeb4",
+  "winner": "SVM",
+  "test_rows": 11728,
+  "results": [
+    {
+      "family": "Logistic Regression",
+      "accuracy": 0.9007503410641201,
+      "balanced_accuracy": 0.900632181159777,
+      "precision": 0.9065007368593417,
+      "recall": 0.9032468591939957,
+      "specificity": 0.8980175031255582,
+      "f1": 0.9048708728342596,
+      "f1_macro": 0.9005637786631191,
+      "roc_auc": 0.9630715849050148,
+      "average_precision": 0.9647269876480423,
+      "brier": 0.07443603282152227,
+      "log_loss": 0.24771510104730754,
+      "threshold": 0.5251825992852325,
+      "prediction_seconds": 0.09057170000005499,
+      "raw_input_features": 111,
+      "transformed_features": 122,
+      "winner_selected_before_test": false
+    },
+    {
+      "family": "SVM",
+      "accuracy": 0.9189120054570259,
+      "balanced_accuracy": 0.9190202076443562,
+      "precision": 0.9273687685704853,
+      "recall": 0.9166258769782999,
+      "specificity": 0.9214145383104125,
+      "f1": 0.9219660293755642,
+      "f1_macro": 0.9187876113689428,
+      "roc_auc": 0.9745991486079592,
+      "average_precision": 0.976555872655005,
+      "threshold": 0.05802599752604998,
+      "prediction_seconds": 0.09061620000011317,
+      "raw_input_features": 111,
+      "transformed_features": 300,
+      "winner_selected_before_test": true
+    },
+    {
+      "family": "Decision Tree",
+      "accuracy": 0.9272680763983628,
+      "balanced_accuracy": 0.9264435375277227,
+      "precision": 0.9184644670050761,
+      "recall": 0.9446891825746452,
+      "specificity": 0.9081978924808002,
+      "f1": 0.9313922625271455,
+      "f1_macro": 0.9270043050819525,
+      "roc_auc": 0.972491737228675,
+      "average_precision": 0.9675368432564353,
+      "brier": 0.05606458546283719,
+      "log_loss": 0.4092595204496112,
+      "threshold": 0.42857142857142855,
+      "prediction_seconds": 0.045906999999942855,
+      "raw_input_features": 111,
+      "transformed_features": 122,
+      "winner_selected_before_test": false
+    }
+  ],
+  "confusion_matrices": {
+    "Logistic Regression": [
+      [
+        5028,
+        571
+      ],
+      [
+        593,
+        5536
+      ]
+    ],
+    "SVM": [
+      [
+        5159,
+        440
+      ],
+      [
+        511,
+        5618
+      ]
+    ],
+    "Decision Tree": [
+      [
+        5085,
+        514
+      ],
+      [
+        339,
+        5790
+      ]
+    ]
+  },
+  "limitations": [
+    "historical benchmark; not live internet prevalence",
+    "no raw domain/timestamp IDs for domain/temporal independence",
+    "hyperparameter best CV is selection-optimistic; nested pilot reported separately",
+    "model requires precomputed 111-feature input",
+    "balance does not ensure equal class error rates"
+  ]
+}

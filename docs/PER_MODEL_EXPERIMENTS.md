@@ -1,6 +1,9 @@
 # التجارب التفصيلية لكل نموذج
 
-هذه خطة تنفيذ موسعة مستخرجة من شرح وكود وأسئلة وتمارين اللابات 2 و3 و5 و6 و7. جميع التجارب **مخططة ولم تنفذ بعد**. النماذج الرسمية: Logistic Regression وSVM وDecision Tree. نكرر كل تجربة مشتركة صالحة على الثلاثة، ونقارن أثرها داخل كل نموذج ثم بين النماذج. لا نفرض طريقة غير مناسبة على النموذج النهائي لمجرد زيادة عدد التجارب.
+> **Execution update:** implementation, model training and final evaluation are complete. This document retains the original plan. See [experiment coverage](EXPERIMENT_COVERAGE.md) for actual scope, adaptations and evidence; [results](../reports/FINAL_RESULTS.md) for outcomes.
+
+
+هذه خطة تنفيذ موسعة مستخرجة من شرح وكود وأسئلة وتمارين اللابات 2 و3 و5 و6 و7. تم تنفيذ التجارب أو تكييفها بوضوح كما يبيّن فهرس الإنجاز؛ النطاق الفعلي والعينات موثقة هناك. النماذج الرسمية: Logistic Regression وSVM وDecision Tree. نكرر كل تجربة مشتركة صالحة على الثلاثة، ونقارن أثرها داخل كل نموذج ثم بين النماذج. لا نفرض طريقة غير مناسبة على النموذج النهائي لمجرد زيادة عدد التجارب.
 
 ## طريقة عرض كل تجربة
 

@@ -8,9 +8,11 @@ import time
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn import set_config
 from sklearn.dummy import DummyClassifier
 from sklearn.metrics import classification_report,confusion_matrix
 from src.project import *
+set_config(transform_output='pandas')
 
 
 def main():

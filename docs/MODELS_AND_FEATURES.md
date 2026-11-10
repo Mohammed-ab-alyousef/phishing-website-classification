@@ -1,6 +1,9 @@
 # Models and input features
 
-Status: design agreed; classifiers are not yet trained. The final winning model and feature subset will be chosen from development evidence, not assumed in advance.
+> **Execution update:** implementation, model training and final evaluation are complete. This document retains the original plan. See [experiment coverage](EXPERIMENT_COVERAGE.md) for actual scope, adaptations and evidence; [results](../reports/FINAL_RESULTS.md) for outcomes.
+
+
+Status: implemented, trained and evaluated. The original experimental design below is retained for traceability; final choices and evidence are in the results report.
 
 ## Official model families
 
@@ -33,13 +36,13 @@ Counts above follow CSV column organization; the paper groups email_in_url under
 
 Compare each model with all approved original features against a training-CV-selected subset. Methods: constant/redundancy filtering, ANOVA, nonnegative-input chi-square, mutual information, forward/backward selection, RFE/RFECV, L1 or tree-based selection; PCA is a separate extraction experiment. Bound costly searches and record training-only sample sizes. Keep selection inside folds and report original versus transformed feature counts.
 
-Candidate engineered features, not yet implemented: absent-component flags where -1 is documented as absence; safe symbol-count/length ratios; directory/file/parameter length ratios; and selected interactions. No invented columns derived from labels or post-outcome information. The numeric category asn_ip should be audited as an identifier-like code rather than assumed to be an ordered quantity.
+Engineered candidates evaluated in the bounded experiments: absent-component flags where -1 is documented as absence; safe symbol-count/length ratios; directory/file/parameter length ratios; and selected interactions. No invented columns derived from labels or post-outcome information. The numeric category asn_ip should be audited as an identifier-like code rather than assumed to be an ordered quantity.
 
 Some external measurements depend on services that may change or be unavailable today. The training task consumes precomputed features, not raw URLs. The final input subset depends on availability, leakage audit and CV results. A live URL-to-feature collector would be a separate implementation task.
 
 ## Project sections surrounding the models
 
-EDA and quality report → sentinel handling/preprocessing → scaling/encoding demonstrations → feature engineering and selection/PCA → three-model tuning → validation thresholds/calibration → frozen test comparison → explainability → save/load full pipeline and batch prediction. Full expanded lab coverage remains in docs/PROJECT_SCOPE.md. These are planned capabilities, not implemented model features.
+EDA and quality report → sentinel handling/preprocessing → scaling/encoding demonstrations → feature engineering and selection/PCA → three-model tuning → validation thresholds/calibration → frozen test comparison → explainability → save/load full pipeline and batch prediction. Full expanded lab coverage remains in docs/PROJECT_SCOPE.md. These sections are implemented; conditional and synthetic adaptations are identified in the completion index.
 
 ## Winner rule
 

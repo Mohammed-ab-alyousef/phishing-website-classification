@@ -12,6 +12,6 @@ Raw counts: 0=27,998; 1=30,647. No locally applied undersampling, oversampling o
 
 Quality checks: 0 blank cells, all values numeric, 1,240 extra identical full rows. Identical predictor vectors are grouped in one split. This does not establish disjoint website domains: original domain strings are absent. Frozen split files are near-balanced without row deletion. -1 appears in multiple fields and needs documented field-specific interpretation; an absent URL component is different from a failed external lookup.
 
-No model trained. No accuracy claims. Models consume precomputed features; a live URL feature collector is not currently implemented.
+Models are trained and evaluated; see reports/FINAL_RESULTS.md for measured results and limits. Models consume precomputed features; a live URL feature collector is not currently implemented.
 
 The old bank dataset and its splits are superseded and remain recoverable from Git history. Do not mix old bank splits with the new classification task.

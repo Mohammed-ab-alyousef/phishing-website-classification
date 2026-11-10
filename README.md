@@ -2,7 +2,25 @@
 
 مشروع تصنيف المواقع إلى مواقع سليمة ومواقع تصيّد، مع مقارنة Logistic Regression وSVM وDecision Tree واختيار الأفضل وفق تقييم موحد.
 
-**الحالة:** البيانات والتقسيم والتوثيق وبيئة التشغيل جاهزة؛ نجح دفتر فحص البيئة بالبيانات الاصطناعية، ولم يبدأ تدريب نماذج المشروع. استُبدلت بيانات Bank Marketing لأنها لا تحقق شرط المستخدم لتقارب الفئات. النسخة السابقة محفوظة في تاريخ Git فقط.
+**الحالة:** اكتمل التنفيذ والتدريب والمقارنة والاختبار النهائي. جميع دفاتر المشروع مشغلة ومرفقة بالنتائج والرسومات. التقرير البحثي ينتظر نموذج الدكتور.
+
+## ابدأ من هنا
+
+- [الدفتر الكامل المشغّل](notebooks/Phishing_Classification_Project.ipynb)
+- [التقرير القابل للفتح في المتصفح](reports/project_report.html)
+- [النتائج والمنهجية والقيود](reports/FINAL_RESULTS.md)
+- [فهرس التجارب المنفذة ومصادرها](docs/EXPERIMENT_COVERAGE.md)
+- [تشغيل المشروع وإعادة إنتاجه](docs/SETUP.md)
+
+### نتائج الاختبار النهائي
+
+| Model | Accuracy | Precision (1) | Recall (1) | Specificity (0) | F1 (1) | Average precision |
+|---|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 90.08% | 90.65% | 90.32% | 89.80% | 90.49% | 96.47% |
+| SVM | 91.89% | 92.74% | 91.66% | 92.14% | 92.20% | 97.66% |
+| Decision Tree | 92.73% | 91.85% | 94.47% | 90.82% | 93.14% | 96.75% |
+
+**SVM هو الاختيار المثبّت مسبقًا حسب Average Precision. الشجرة أعلى في Accuracy وF1.** الاختيار تم قبل الاطلاع على الاختبار، ولم نغيّر المعيار بعد رؤية نتائجه. التدريب النهائي على 35,187 سجلًا؛ التحقق 11,730؛ الاختبار 11,728. التفاصيل والحدود موثقة في التقرير.
 
 ## Dataset and verified balance
 
@@ -27,7 +45,7 @@ Inspection found no blank cells, but -1 values occur in several predictors. Inve
 
 See [models and exact input-feature plan](docs/MODELS_AND_FEATURES.md) and [machine-readable feature list](config/features.json).
 
-The [per-model experiment matrix](docs/PER_MODEL_EXPERIMENTS.md) maps 42 shared experiments and family-specific experiments to the five supplied labs, including homework extensions. This is a planned implementation checklist, not executed results.
+The [per-model experiment matrix](docs/PER_MODEL_EXPERIMENTS.md) maps 42 shared experiments and family-specific experiments to the five supplied labs, including homework extensions. Execution status and evidence are now mapped in docs/EXPERIMENT_COVERAGE.md; the original matrix preserves the teaching plan.
 
 | Model family | Experiments |
 |---|---|
@@ -60,8 +78,8 @@ Training uses five-fold StratifiedGroupKFold with preprocessing and feature sele
 - docs/DATA_SOURCE.md — provenance, feature interpretation and attribution.
 - config/experiment.json — three-model specification and metrics.
 - scripts/prepare-data.mjs — reproducible preparation and balance checks.
-- notebooks/ — ordered notebook implementation plan.
-- reports/ and models/ — future outputs, currently untrained.
+- notebooks/ — executed modular notebooks and a combined project notebook.
+- reports/ and models/ — the three official fitted pipelines with metadata and checksums.
 
 ## Reproduce preparation
 

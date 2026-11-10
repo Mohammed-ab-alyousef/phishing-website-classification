@@ -7,7 +7,9 @@ import json
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn import set_config
 from src.project import ROOT,scores
+set_config(transform_output='pandas')
 
 
 def predict(frame,family=None):

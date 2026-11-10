@@ -1,5 +1,5 @@
 {
-  "status": "planned_not_trained",
+  "status": "completed_and_evaluated_once",
   "target": "phishing",
   "positive_label": 1,
   "excluded_features": [],
@@ -29,5 +29,10 @@
   "accepted_class_share_range": [
     0.4,
     0.6
-  ]
+  ],
+  "selected_winner": "SVM",
+  "final_svm": "Nystroem RBF approximation + LinearSVC",
+  "final_candidates_per_family": 8,
+  "exploration_training_rows": 1600,
+  "final_test_rows": 11728
 }

@@ -1,0 +1,6 @@
+predicted_phishing,label,score,score_type,threshold,model
+0,legitimate,-0.6611486637710113,decision_function,0.05802599752604998,SVM
+1,phishing,0.6086139546029639,decision_function,0.05802599752604998,SVM
+1,phishing,0.12443403456124325,decision_function,0.05802599752604998,SVM
+0,legitimate,-2.3151417586885046,decision_function,0.05802599752604998,SVM
+0,legitimate,-4.041037557340097,decision_function,0.05802599752604998,SVM

@@ -1,6 +1,9 @@
 # Full lab-based project scope
 
-The approved project is binary classification with Logistic Regression, SVM and Decision Tree. The broad lab coverage below is a planned experimental curriculum, not completed work and not a requirement to combine incompatible transformations into one pipeline.
+> **Execution update:** implementation, model training and final evaluation are complete. This document retains the original plan. See [experiment coverage](EXPERIMENT_COVERAGE.md) for actual scope, adaptations and evidence; [results](../reports/FINAL_RESULTS.md) for outcomes.
+
+
+The approved project is binary classification with Logistic Regression, SVM and Decision Tree. The broad lab coverage below records the approved experimental curriculum; actual completed/adapted work is indexed separately and does not require combining incompatible transformations into one pipeline.
 
 ## Teaching format
 
@@ -77,4 +80,4 @@ Current source is the near-balanced 58,645-row phishing benchmark (111 numeric p
 - Phase 3: three-model tuning and frozen finalist comparison.
 - Phase 4: interpretation, complete pipeline persistence, new-record/batch prediction and final report.
 
-No model or performance table is currently trained/populated. Heavy wrapper, RFECV and kernel experiments may use recorded representative training-only subsets. Finalists use the agreed full development data.
+Models and performance tables are now populated; consult reports/FINAL_RESULTS.md. Heavy wrapper, RFECV and kernel experiments may use recorded representative training-only subsets. Finalists use the agreed full development data.

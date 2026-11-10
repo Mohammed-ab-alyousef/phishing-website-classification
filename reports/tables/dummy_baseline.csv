@@ -1,0 +1,2 @@
+family,accuracy,balanced_accuracy,precision,recall,specificity,f1,f1_macro,roc_auc,average_precision
+Dummy majority baseline,0.5225954979536153,0.5,0.5225954979536153,1.0,0.0,0.686453491627933,0.3432267458139665,0.5,0.5225954979536153
