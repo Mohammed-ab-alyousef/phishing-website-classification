@@ -1,6 +1,6 @@
 # Planned notebooks
 
-These are outlines for future implementation, not completed notebooks.
+00_environment_check.ipynb is executed and verified on synthetic data only. The project notebooks below are outlines for future implementation, not completed experiments.
 
 | Notebook | Content |
 |---|---|

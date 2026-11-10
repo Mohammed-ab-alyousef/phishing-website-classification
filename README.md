@@ -2,7 +2,7 @@
 
 مشروع تصنيف المواقع إلى مواقع سليمة ومواقع تصيّد، مع مقارنة Logistic Regression وSVM وDecision Tree واختيار الأفضل وفق تقييم موحد.
 
-**الحالة:** البيانات والتقسيم والتوثيق جاهزة؛ لم يبدأ تدريب النماذج. استُبدلت بيانات Bank Marketing لأنها لا تحقق شرط المستخدم لتقارب الفئات. النسخة السابقة محفوظة في تاريخ Git فقط.
+**الحالة:** البيانات والتقسيم والتوثيق وبيئة التشغيل جاهزة؛ نجح دفتر فحص البيئة بالبيانات الاصطناعية، ولم يبدأ تدريب نماذج المشروع. استُبدلت بيانات Bank Marketing لأنها لا تحقق شرط المستخدم لتقارب الفئات. النسخة السابقة محفوظة في تاريخ Git فقط.
 
 ## Dataset and verified balance
 
@@ -67,7 +67,7 @@ Training uses five-fold StratifiedGroupKFold with preprocessing and feature sele
 
 From the repository root with Node.js installed, run: node scripts/prepare-data.mjs
 
-Python notebooks will use requirements.txt. Pin verified environment versions after implementation. Preparation checks source schema, numeric values, binary labels, row coverage, disjoint predictor groups, and class balance in every partition. It does not fit scalers, selectors, samplers or classifiers.
+Python 3.12.16 and 113 compatible packages have been installed and checked on Windows. Exact versions are recorded in requirements-lock.txt; requirements.txt lists direct dependencies. See [setup instructions](docs/SETUP.md) and the executed [environment-check notebook](notebooks/00_environment_check.ipynb). Preparation checks source schema, numeric values, binary labels, row coverage, disjoint predictor groups, and class balance in every partition. It does not fit scalers, selectors, samplers or classifiers.
 
 ## Lab coverage
 

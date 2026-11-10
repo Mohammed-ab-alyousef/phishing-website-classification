@@ -1,4 +1,4 @@
-# Planned Python notebook environment; freeze exact versions after verification.
+# Direct notebook dependencies; verified Windows versions are in requirements-lock.txt.
 numpy
 pandas
 matplotlib
