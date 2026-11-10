@@ -25,6 +25,8 @@ Inspection found no blank cells, but -1 values occur in several predictors. Inve
 
 ## Official three-model comparison
 
+See [models and exact input-feature plan](docs/MODELS_AND_FEATURES.md) and [machine-readable feature list](config/features.json).
+
 | Model family | Experiments |
 |---|---|
 | Logistic Regression | L1/L2/Elastic Net, C, solvers, interactions, class weights, coefficients and odds ratios |
