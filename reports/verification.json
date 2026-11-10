@@ -83,12 +83,56 @@
       "code_cells": 66,
       "executed": true,
       "errors": 0
+    },
+    {
+      "notebook": "Presentation.ipynb",
+      "cells": 18,
+      "code_cells": 9,
+      "executed": true,
+      "errors": 0
+    },
+    {
+      "notebook": "Quick_Start_Colab.ipynb",
+      "cells": 18,
+      "code_cells": 9,
+      "executed": true,
+      "errors": 0
     }
   ],
-  "unit_tests": 14,
-  "unit_tests_passed": 14,
+  "unit_tests": 20,
+  "unit_tests_passed": 20,
   "figure_count": 18,
   "official_models": 3,
   "test_evaluation": "once_after_freeze",
-  "no_test_retuning": true
+  "no_test_retuning": true,
+  "browser_parity": {
+    "status": "passed",
+    "source": "140 validation/perturbed records, no new test predictions",
+    "models": [
+      {
+        "family": "Logistic Regression",
+        "validation_records": 140,
+        "max_absolute_score_error": 2.220446049250313e-16
+      },
+      {
+        "family": "SVM",
+        "validation_records": 140,
+        "max_absolute_score_error": 1.9235457671129552e-10
+      },
+      {
+        "family": "Decision Tree",
+        "validation_records": 140,
+        "max_absolute_score_error": 0
+      }
+    ],
+    "csv_and_input_validation": "passed"
+  },
+  "browser_ui_checks": [
+    "sample prediction and three-model comparison",
+    "edited length_url and changed scores",
+    "incomplete JSON rejected"
+  ],
+  "hosted_site": "https://phishing-lab-mohammed.vigilantorbit4.chatgpt.site",
+  "hosted_access": "owner-private; sign-in gate observed; authenticated hosted UI verified on 10 sample rows with three-model comparison",
+  "colab_remote_execution": "not performed; both notebooks executed locally"
 }

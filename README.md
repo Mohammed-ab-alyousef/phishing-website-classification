@@ -6,6 +6,10 @@
 
 ## ابدأ من هنا
 
+- [واجهة تجربة خاصة: أدخل بياناتك وشاهد التوقع](https://phishing-lab-mohammed.vigilantorbit4.chatgpt.site)
+- [دفتر العرض المختصر المشغّل](notebooks/Presentation.ipynb) · [نسخة HTML](reports/presentation.html)
+- [دفتر Colab](notebooks/Quick_Start_Colab.ipynb) · [تشغيل الواجهة وColab وإدخال البيانات](docs/WEB_AND_COLAB.md)
+- [بطاقة النموذج وحدود الاستخدام](docs/MODEL_CARD.md)
 - [الدفتر الكامل المشغّل](notebooks/Phishing_Classification_Project.ipynb)
 - [التقرير القابل للفتح في المتصفح](reports/project_report.html)
 - [النتائج والمنهجية والقيود](reports/FINAL_RESULTS.md)

@@ -51,3 +51,7 @@ Executed notebooks, a combined project notebook, tables, figures, three small fi
 ## Limitations and next academic step
 
 Historical benchmark and selected source collections; no live URL feature extractor; no future-time/domain-independent external validation; potential source/lookup artifacts; many exploratory comparisons and small pilot samples; convergence/constant-feature warnings are retained in tables; no claim that every experiment improves accuracy. Synthetic regression/multiclass/imbalance examples are outside the official binary comparison. The professor's research-report template is pending, so this is a completed technical project and evidence package rather than a claim of compliance with an unseen report rubric.
+
+## Uncertainty supplement
+
+Added after the frozen evaluation, using only saved test predictions: 400 predictor-group bootstrap replicates, percentile 95% intervals. SVM accuracy: 91.40–92.39%; AP: 97.41–97.91%. Decision Tree accuracy: 92.24–93.22%; AP: 96.31–97.14%. Paired tree minus SVM accuracy difference: +0.84 percentage points (95% interval +0.35 to +1.31); AP difference: -0.90 points (-1.30 to -0.55). These results describe fixed models on the available held-out population, not future websites or retraining uncertainty. They do not change the predeclared AP winner. No new test inference, fitting or threshold tuning was performed. See tables/confidence_intervals.csv, tables/paired_model_differences.csv and uncertainty_analysis.json.

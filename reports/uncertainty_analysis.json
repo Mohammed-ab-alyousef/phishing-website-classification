@@ -1,0 +1,13 @@
+{
+  "bootstrap_draws": 400,
+  "unit": "identical predictor group",
+  "new_model_fits": 0,
+  "new_test_predictions": 0,
+  "method": "percentile intervals on fixed existing predictions",
+  "limitations": [
+    "conditional on this held-out sample and fixed trained models",
+    "not retraining uncertainty",
+    "no true domain/time IDs; predictor groups do not represent every real dependency",
+    "multiple exploratory comparisons are not confirmatory causal claims"
+  ]
+}

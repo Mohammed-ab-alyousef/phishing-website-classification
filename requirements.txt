@@ -10,3 +10,4 @@ statsmodels
 joblib
 jupyterlab
 ipykernel
+streamlit==1.67.0
