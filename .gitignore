@@ -10,5 +10,13 @@ __pycache__/
 *.pkl
 models/*
 !models/README.md
+!models/logistic_regression.joblib
+!models/svm.joblib
+!models/decision_tree.joblib
+!models/logistic_regression.json
+!models/svm.json
+!models/decision_tree.json
 .DS_Store
 Thumbs.db
+reports/*-run.log
+work/

@@ -5,3 +5,4 @@
 data/raw/*.csv -text
 data/processed/*.csv -text
 data/splits/*.csv -text
+models/*.joblib binary

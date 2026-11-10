@@ -1,0 +1,12 @@
+{
+  "n_rows": 1600,
+  "groups": 1537,
+  "class_counts": {
+    "1": 819,
+    "0": 781
+  },
+  "seed": 42,
+  "cv_folds": 5,
+  "source": "train only",
+  "note": "Wrappers use ~600 rows, internal 3-fold search; nested CV uses 3x3 folds. These exploratory scores do not replace full-training finalist tuning."
+}

@@ -1,0 +1,334 @@
+family,feature,importance,std
+Logistic Regression,qty_dot_url,0.0024101290134354767,0.0001298557289011165
+Logistic Regression,qty_hyphen_url,0.0003817400057080089,0.0003538528970716787
+Logistic Regression,qty_underline_url,-0.00014132936386349973,0.00031518604670891534
+Logistic Regression,qty_slash_url,0.003406910144880112,0.0015936739366150612
+Logistic Regression,qty_questionmark_url,0.0003820999379766654,0.0003254449588146832
+Logistic Regression,qty_equal_url,-3.514359554964338e-05,2.4917434311495542e-05
+Logistic Regression,qty_at_url,9.679488316790182e-05,7.678642874612936e-05
+Logistic Regression,qty_and_url,-0.0001832238700238594,0.00035740967673418935
+Logistic Regression,qty_exclamation_url,0.001322947297174637,0.0006710249962645696
+Logistic Regression,qty_space_url,0.0,0.0
+Logistic Regression,qty_tilde_url,8.324141030358057e-06,1.1772113140238713e-05
+Logistic Regression,qty_comma_url,-7.505083930570144e-05,6.220851903166446e-05
+Logistic Regression,qty_plus_url,0.0,0.0
+Logistic Regression,qty_asterisk_url,0.0,0.0
+Logistic Regression,qty_hashtag_url,0.0,0.0
+Logistic Regression,qty_dollar_url,0.0,0.0
+Logistic Regression,qty_percent_url,0.0006844866759300553,0.0008916862174773624
+Logistic Regression,qty_tld_url,-0.00018525559368668768,0.00023033916432055825
+Logistic Regression,length_url,0.016802865785573773,0.0015773002663616313
+Logistic Regression,qty_dot_domain,0.007857516623715513,0.0016928143836320987
+Logistic Regression,qty_hyphen_domain,0.0035959982845347183,0.001091620886917554
+Logistic Regression,qty_underline_domain,0.0,0.0
+Logistic Regression,qty_slash_domain,0.0,0.0
+Logistic Regression,qty_questionmark_domain,0.0,0.0
+Logistic Regression,qty_equal_domain,0.0,0.0
+Logistic Regression,qty_at_domain,0.0,0.0
+Logistic Regression,qty_and_domain,0.0,0.0
+Logistic Regression,qty_exclamation_domain,0.0,0.0
+Logistic Regression,qty_space_domain,0.0,0.0
+Logistic Regression,qty_tilde_domain,0.0,0.0
+Logistic Regression,qty_comma_domain,0.0,0.0
+Logistic Regression,qty_plus_domain,0.0,0.0
+Logistic Regression,qty_asterisk_domain,0.0,0.0
+Logistic Regression,qty_hashtag_domain,0.0,0.0
+Logistic Regression,qty_dollar_domain,0.0,0.0
+Logistic Regression,qty_percent_domain,0.0,0.0
+Logistic Regression,qty_vowels_domain,6.367123709538625e-05,0.000183364548200612
+Logistic Regression,domain_length,0.00432954173726537,0.0026753416662589537
+Logistic Regression,domain_in_ip,0.0012208248053611943,0.0011839344431483138
+Logistic Regression,server_client_domain,-5.658844025739166e-05,8.002813968554293e-05
+Logistic Regression,qty_dot_directory,-0.001573360882245356,0.0012704500902203267
+Logistic Regression,qty_hyphen_directory,0.011076083050387616,0.001468579274621986
+Logistic Regression,qty_underline_directory,-0.0004559505418121705,0.00036486262533701744
+Logistic Regression,qty_slash_directory,0.002314956082819434,0.0008889666892197544
+Logistic Regression,qty_questionmark_directory,0.0,0.0
+Logistic Regression,qty_equal_directory,0.001341738932933434,0.0005865119743982379
+Logistic Regression,qty_at_directory,0.0039930444090151935,0.004355372175317346
+Logistic Regression,qty_and_directory,-5.371085243632834e-05,1.4784571197986296e-05
+Logistic Regression,qty_exclamation_directory,0.0011981748019352922,0.0009394213456173213
+Logistic Regression,qty_space_directory,0.0,0.0
+Logistic Regression,qty_tilde_directory,8.324141030358057e-06,1.1772113140238713e-05
+Logistic Regression,qty_comma_directory,0.0,0.0
+Logistic Regression,qty_plus_directory,0.0,0.0
+Logistic Regression,qty_asterisk_directory,0.0,0.0
+Logistic Regression,qty_hashtag_directory,0.0,0.0
+Logistic Regression,qty_dollar_directory,0.0,0.0
+Logistic Regression,qty_percent_directory,0.00388326221083816,0.0010045977356716368
+Logistic Regression,directory_length,0.02179506151606862,0.006722297596209316
+Logistic Regression,qty_dot_file,0.00010555947998872976,5.9041930571839536e-05
+Logistic Regression,qty_hyphen_file,0.0026902363716566993,0.0006669969341845784
+Logistic Regression,qty_underline_file,-0.00022353033569888492,0.000620138560907698
+Logistic Regression,qty_slash_file,0.0,0.0
+Logistic Regression,qty_questionmark_file,0.0,0.0
+Logistic Regression,qty_equal_file,0.0,0.0
+Logistic Regression,qty_at_file,0.0,0.0
+Logistic Regression,qty_and_file,0.0,0.0
+Logistic Regression,qty_exclamation_file,0.0012858018981325066,0.0010017090357238585
+Logistic Regression,qty_space_file,0.0,0.0
+Logistic Regression,qty_tilde_file,0.0,0.0
+Logistic Regression,qty_comma_file,0.0,0.0
+Logistic Regression,qty_plus_file,0.0,0.0
+Logistic Regression,qty_asterisk_file,0.0,0.0
+Logistic Regression,qty_hashtag_file,0.0,0.0
+Logistic Regression,qty_dollar_file,0.0,0.0
+Logistic Regression,qty_percent_file,0.0001022466063093826,0.00041822887279442406
+Logistic Regression,file_length,0.0034570136914329566,0.003951327061475328
+Logistic Regression,qty_dot_params,9.09658875959396e-05,0.0002515324477513543
+Logistic Regression,qty_hyphen_params,0.0006797669148438009,0.0003932943740010322
+Logistic Regression,qty_underline_params,2.5874050371836137e-05,6.228451147961462e-05
+Logistic Regression,qty_slash_params,0.0028917051895768577,0.002118375599695154
+Logistic Regression,qty_questionmark_params,0.0003820999379766654,0.0003254449588146832
+Logistic Regression,qty_equal_params,-0.000176763350925091,9.424191932830574e-05
+Logistic Regression,qty_at_params,0.0,0.0
+Logistic Regression,qty_and_params,-1.1082502025342815e-06,0.0004889778052446259
+Logistic Regression,qty_exclamation_params,0.0,0.0
+Logistic Regression,qty_space_params,0.0,0.0
+Logistic Regression,qty_tilde_params,0.0,0.0
+Logistic Regression,qty_comma_params,-7.505083930570144e-05,6.220851903166446e-05
+Logistic Regression,qty_plus_params,0.0,0.0
+Logistic Regression,qty_asterisk_params,0.0,0.0
+Logistic Regression,qty_hashtag_params,0.0,0.0
+Logistic Regression,qty_dollar_params,0.0,0.0
+Logistic Regression,qty_percent_params,-0.0003263549080951463,0.0003080531486081909
+Logistic Regression,params_length,0.006709943773941407,0.0018278402324723958
+Logistic Regression,tld_present_params,0.01839568696786838,0.002715615888229538
+Logistic Regression,qty_params,4.690939972795682e-06,0.0002123629934113651
+Logistic Regression,email_in_url,7.640460538734424e-05,6.539058003293402e-05
+Logistic Regression,time_response,0.0003782738208505017,0.000945223890731294
+Logistic Regression,domain_spf,0.002766398948680323,0.0009002862462790455
+Logistic Regression,asn_ip,0.0,0.0
+Logistic Regression,time_domain_activation,0.026779873790378567,0.00343524203716649
+Logistic Regression,time_domain_expiration,0.0008824478204335998,0.0011049030413895127
+Logistic Regression,qty_ip_resolved,0.00024723426238670854,0.0011398964996943203
+Logistic Regression,qty_nameservers,0.0005923180020623494,7.61316751683892e-05
+Logistic Regression,qty_mx_servers,0.000695636469530192,0.00026839409284396725
+Logistic Regression,ttl_hostname,0.0007402283438801005,0.001809115432281416
+Logistic Regression,tls_ssl_certificate,0.004983908161240798,0.002445726042233088
+Logistic Regression,qty_redirects,0.0001895619634833349,0.0006139737446142676
+Logistic Regression,url_google_index,0.0,0.0
+Logistic Regression,domain_google_index,0.0,0.0
+Logistic Regression,url_shortened,0.00746206761037808,0.004682364580748611
+SVM,qty_dot_url,0.0020390153912512865,0.0005542160892372028
+SVM,qty_hyphen_url,0.0003876970606201032,0.0002895705873463142
+SVM,qty_underline_url,-0.0004406729683416784,0.0002866224261980799
+SVM,qty_slash_url,0.001997762924250616,0.0017577166925760094
+SVM,qty_questionmark_url,0.00020676893798772986,0.00012217595321601497
+SVM,qty_equal_url,0.0,0.0
+SVM,qty_at_url,-2.651710919647036e-05,2.191106692377281e-05
+SVM,qty_and_url,-0.00014510550745923853,0.00038267794698210823
+SVM,qty_exclamation_url,0.00012565037303487644,0.00015032600380046208
+SVM,qty_space_url,0.0,0.0
+SVM,qty_tilde_url,0.0,0.0
+SVM,qty_comma_url,-3.090116385410605e-05,6.347485401381822e-05
+SVM,qty_plus_url,0.0,0.0
+SVM,qty_asterisk_url,0.0,0.0
+SVM,qty_hashtag_url,0.0,0.0
+SVM,qty_dollar_url,0.0,0.0
+SVM,qty_percent_url,0.0012034856618699703,0.0005850531890263812
+SVM,qty_tld_url,-0.0013894248782608438,0.0004093457916084302
+SVM,length_url,0.020891887928216352,0.0021176148179501337
+SVM,qty_dot_domain,0.007881098183229721,0.0017825905498611311
+SVM,qty_hyphen_domain,0.003013827378086864,0.001014810399958368
+SVM,qty_underline_domain,0.0,0.0
+SVM,qty_slash_domain,0.0,0.0
+SVM,qty_questionmark_domain,0.0,0.0
+SVM,qty_equal_domain,0.0,0.0
+SVM,qty_at_domain,0.0,0.0
+SVM,qty_and_domain,0.0,0.0
+SVM,qty_exclamation_domain,0.0,0.0
+SVM,qty_space_domain,0.0,0.0
+SVM,qty_tilde_domain,0.0,0.0
+SVM,qty_comma_domain,0.0,0.0
+SVM,qty_plus_domain,0.0,0.0
+SVM,qty_asterisk_domain,0.0,0.0
+SVM,qty_hashtag_domain,0.0,0.0
+SVM,qty_dollar_domain,0.0,0.0
+SVM,qty_percent_domain,0.0,0.0
+SVM,qty_vowels_domain,-0.00026882945568880895,0.0002744241700403331
+SVM,domain_length,0.004230166082535865,0.0034020140296212587
+SVM,domain_in_ip,0.0005135558246808225,0.0003286341357982799
+SVM,server_client_domain,-0.00010711221573197112,8.599569538903172e-05
+SVM,qty_dot_directory,-0.0021120432931205726,0.00128181451320783
+SVM,qty_hyphen_directory,0.011274989317333431,0.0016450007948420533
+SVM,qty_underline_directory,-0.0005453327994036083,0.0003135208468969579
+SVM,qty_slash_directory,0.0011387225767662452,0.0013532622728422994
+SVM,qty_questionmark_directory,0.0,0.0
+SVM,qty_equal_directory,0.0001105188668864739,6.792314762439069e-05
+SVM,qty_at_directory,0.0031789171850705364,0.0032252871948906365
+SVM,qty_and_directory,-0.0005552358568514659,0.0002584280819600277
+SVM,qty_exclamation_directory,1.1377500478452577e-05,1.6090215482534014e-05
+SVM,qty_space_directory,0.0,0.0
+SVM,qty_tilde_directory,0.0,0.0
+SVM,qty_comma_directory,0.0,0.0
+SVM,qty_plus_directory,0.0,0.0
+SVM,qty_asterisk_directory,0.0,0.0
+SVM,qty_hashtag_directory,0.0,0.0
+SVM,qty_dollar_directory,0.0,0.0
+SVM,qty_percent_directory,0.0045065670176923645,0.0005904109736527793
+SVM,directory_length,0.025464397983472293,0.007514138957165862
+SVM,qty_dot_file,-0.0006648529483310369,9.454469729177027e-05
+SVM,qty_hyphen_file,0.0021089506597359677,0.0005455715863785692
+SVM,qty_underline_file,-0.00037438117363923035,0.0008118837735130199
+SVM,qty_slash_file,0.0,0.0
+SVM,qty_questionmark_file,0.0,0.0
+SVM,qty_equal_file,0.0,0.0
+SVM,qty_at_file,0.0,0.0
+SVM,qty_and_file,0.0,0.0
+SVM,qty_exclamation_file,8.528048122110239e-05,0.00012455785432716803
+SVM,qty_space_file,0.0,0.0
+SVM,qty_tilde_file,0.0,0.0
+SVM,qty_comma_file,0.0,0.0
+SVM,qty_plus_file,0.0,0.0
+SVM,qty_asterisk_file,0.0,0.0
+SVM,qty_hashtag_file,0.0,0.0
+SVM,qty_dollar_file,0.0,0.0
+SVM,qty_percent_file,0.0008738547967656052,0.001393685755078403
+SVM,file_length,0.001855307030738625,0.0033754763944022015
+SVM,qty_dot_params,-0.00014770035006247037,0.0001160328356562833
+SVM,qty_hyphen_params,0.00042071719324624873,0.0003181016517458182
+SVM,qty_underline_params,-0.00013212816598018318,1.5118624792189929e-05
+SVM,qty_slash_params,0.0039610998246268165,0.002880687751586374
+SVM,qty_questionmark_params,0.00020676893798772986,0.00012217595321601497
+SVM,qty_equal_params,3.457507815773919e-05,2.7291953803513974e-05
+SVM,qty_at_params,-5.611647432068878e-06,0.0001625138431928283
+SVM,qty_and_params,7.683015010066334e-05,0.0004276147296123806
+SVM,qty_exclamation_params,0.0,0.0
+SVM,qty_space_params,0.0,0.0
+SVM,qty_tilde_params,0.0,0.0
+SVM,qty_comma_params,-3.090116385410605e-05,6.347485401381822e-05
+SVM,qty_plus_params,0.0,0.0
+SVM,qty_asterisk_params,0.0,0.0
+SVM,qty_hashtag_params,0.0,0.0
+SVM,qty_dollar_params,0.0,0.0
+SVM,qty_percent_params,-0.00029072777279770534,0.00032129823744844646
+SVM,params_length,0.008129739685493501,0.0019098831485103783
+SVM,tld_present_params,0.022744884990163694,0.003104496489816391
+SVM,qty_params,-0.0001354135113313578,0.00043218740138740313
+SVM,email_in_url,-4.2452659728871765e-05,0.00025690847552041913
+SVM,time_response,3.3341667204811465e-05,0.0014132173428599067
+SVM,domain_spf,0.0024861620210578916,0.0009676087312276321
+SVM,asn_ip,0.0,0.0
+SVM,time_domain_activation,0.02626781687287605,0.0038437553008183805
+SVM,time_domain_expiration,-0.0006430988002097034,0.0010413519351674134
+SVM,qty_ip_resolved,-0.0006842482047916635,0.0015677300547681672
+SVM,qty_nameservers,0.0006044476592285871,0.0001720276281258235
+SVM,qty_mx_servers,0.0002166856662895548,0.0005280267255020853
+SVM,ttl_hostname,9.07477507433585e-05,0.0021827407713998826
+SVM,tls_ssl_certificate,0.004641496032903166,0.0026949462933744503
+SVM,qty_redirects,-0.0004684021073541045,0.0006891299303944846
+SVM,url_google_index,0.0,0.0
+SVM,domain_google_index,0.0,0.0
+SVM,url_shortened,0.006714394829022474,0.004484365859769896
+Decision Tree,qty_dot_url,0.002869432932463223,0.0006627181476845706
+Decision Tree,qty_hyphen_url,0.0,0.0
+Decision Tree,qty_underline_url,0.0,0.0
+Decision Tree,qty_slash_url,0.0,0.0
+Decision Tree,qty_questionmark_url,0.0,0.0
+Decision Tree,qty_equal_url,0.0,0.0
+Decision Tree,qty_at_url,0.0,0.0
+Decision Tree,qty_and_url,0.0,0.0
+Decision Tree,qty_exclamation_url,0.0,0.0
+Decision Tree,qty_space_url,0.0,0.0
+Decision Tree,qty_tilde_url,0.0,0.0
+Decision Tree,qty_comma_url,0.0,0.0
+Decision Tree,qty_plus_url,0.0,0.0
+Decision Tree,qty_asterisk_url,0.0,0.0
+Decision Tree,qty_hashtag_url,0.0,0.0
+Decision Tree,qty_dollar_url,0.0,0.0
+Decision Tree,qty_percent_url,0.0,0.0
+Decision Tree,qty_tld_url,0.0,0.0
+Decision Tree,length_url,0.04749702820697269,0.004816199100294482
+Decision Tree,qty_dot_domain,0.020637469398936514,0.003640286602567863
+Decision Tree,qty_hyphen_domain,0.0,0.0
+Decision Tree,qty_underline_domain,0.0,0.0
+Decision Tree,qty_slash_domain,0.0,0.0
+Decision Tree,qty_questionmark_domain,0.0,0.0
+Decision Tree,qty_equal_domain,0.0,0.0
+Decision Tree,qty_at_domain,0.0,0.0
+Decision Tree,qty_and_domain,0.0,0.0
+Decision Tree,qty_exclamation_domain,0.0,0.0
+Decision Tree,qty_space_domain,0.0,0.0
+Decision Tree,qty_tilde_domain,0.0,0.0
+Decision Tree,qty_comma_domain,0.0,0.0
+Decision Tree,qty_plus_domain,0.0,0.0
+Decision Tree,qty_asterisk_domain,0.0,0.0
+Decision Tree,qty_hashtag_domain,0.0,0.0
+Decision Tree,qty_dollar_domain,0.0,0.0
+Decision Tree,qty_percent_domain,0.0,0.0
+Decision Tree,qty_vowels_domain,0.0001951710509605261,7.322290451189294e-05
+Decision Tree,domain_length,0.002843998589371751,0.0011487669094406082
+Decision Tree,domain_in_ip,0.0,0.0
+Decision Tree,server_client_domain,0.0,0.0
+Decision Tree,qty_dot_directory,0.0,0.0
+Decision Tree,qty_hyphen_directory,0.014423853675028112,0.00018314109692216715
+Decision Tree,qty_underline_directory,0.0,0.0
+Decision Tree,qty_slash_directory,0.013422547169958684,0.002671191277134499
+Decision Tree,qty_questionmark_directory,0.0,0.0
+Decision Tree,qty_equal_directory,0.0,0.0
+Decision Tree,qty_at_directory,0.0,0.0
+Decision Tree,qty_and_directory,0.0,0.0
+Decision Tree,qty_exclamation_directory,0.0,0.0
+Decision Tree,qty_space_directory,0.0,0.0
+Decision Tree,qty_tilde_directory,0.0,0.0
+Decision Tree,qty_comma_directory,0.0,0.0
+Decision Tree,qty_plus_directory,0.0,0.0
+Decision Tree,qty_asterisk_directory,0.0,0.0
+Decision Tree,qty_hashtag_directory,0.0,0.0
+Decision Tree,qty_dollar_directory,0.0,0.0
+Decision Tree,qty_percent_directory,0.0,0.0
+Decision Tree,directory_length,0.29683927833954793,0.004023535592055821
+Decision Tree,qty_dot_file,0.0,0.0
+Decision Tree,qty_hyphen_file,0.0,0.0
+Decision Tree,qty_underline_file,0.0,0.0
+Decision Tree,qty_slash_file,0.0,0.0
+Decision Tree,qty_questionmark_file,0.0,0.0
+Decision Tree,qty_equal_file,0.0,0.0
+Decision Tree,qty_at_file,0.0,0.0
+Decision Tree,qty_and_file,0.0,0.0
+Decision Tree,qty_exclamation_file,0.0,0.0
+Decision Tree,qty_space_file,0.0,0.0
+Decision Tree,qty_tilde_file,0.0,0.0
+Decision Tree,qty_comma_file,0.0,0.0
+Decision Tree,qty_plus_file,0.0,0.0
+Decision Tree,qty_asterisk_file,0.0,0.0
+Decision Tree,qty_hashtag_file,0.0,0.0
+Decision Tree,qty_dollar_file,0.0,0.0
+Decision Tree,qty_percent_file,0.0,0.0
+Decision Tree,file_length,0.0,0.0
+Decision Tree,qty_dot_params,0.0,0.0
+Decision Tree,qty_hyphen_params,0.0,0.0
+Decision Tree,qty_underline_params,0.0,0.0
+Decision Tree,qty_slash_params,0.0,0.0
+Decision Tree,qty_questionmark_params,0.0,0.0
+Decision Tree,qty_equal_params,0.0,0.0
+Decision Tree,qty_at_params,0.0,0.0
+Decision Tree,qty_and_params,0.0,0.0
+Decision Tree,qty_exclamation_params,0.0,0.0
+Decision Tree,qty_space_params,0.0,0.0
+Decision Tree,qty_tilde_params,0.0,0.0
+Decision Tree,qty_comma_params,0.0,0.0
+Decision Tree,qty_plus_params,0.0,0.0
+Decision Tree,qty_asterisk_params,0.0,0.0
+Decision Tree,qty_hashtag_params,0.0,0.0
+Decision Tree,qty_dollar_params,0.0,0.0
+Decision Tree,qty_percent_params,0.0,0.0
+Decision Tree,params_length,0.0,0.0
+Decision Tree,tld_present_params,0.0,0.0
+Decision Tree,qty_params,0.0,0.0
+Decision Tree,email_in_url,0.0,0.0
+Decision Tree,time_response,0.012651114766309979,0.002099657205730855
+Decision Tree,domain_spf,0.0,0.0
+Decision Tree,asn_ip,0.0,0.0
+Decision Tree,time_domain_activation,0.05080317032316228,0.0032140189629928095
+Decision Tree,time_domain_expiration,0.003733822544864651,0.002235241033937285
+Decision Tree,qty_ip_resolved,0.00010677782653301104,7.770742210926774e-05
+Decision Tree,qty_nameservers,0.009117321214944832,0.0006927320881003698
+Decision Tree,qty_mx_servers,0.0,0.0
+Decision Tree,ttl_hostname,0.0025401385920359822,0.0010286616889737805
+Decision Tree,tls_ssl_certificate,0.0,0.0
+Decision Tree,qty_redirects,0.0,0.0
+Decision Tree,url_google_index,0.0,0.0
+Decision Tree,domain_google_index,0.0,0.0
+Decision Tree,url_shortened,0.0,0.0

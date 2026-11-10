@@ -1,0 +1,7 @@
+{
+  "status": "completed",
+  "source": "bounded training-only group holdout",
+  "train_rows": 1280,
+  "holdout_rows": 320,
+  "test_seen": false
+}
