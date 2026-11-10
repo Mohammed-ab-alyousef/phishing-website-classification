@@ -27,6 +27,8 @@ Inspection found no blank cells, but -1 values occur in several predictors. Inve
 
 See [models and exact input-feature plan](docs/MODELS_AND_FEATURES.md) and [machine-readable feature list](config/features.json).
 
+The [per-model experiment matrix](docs/PER_MODEL_EXPERIMENTS.md) maps 42 shared experiments and family-specific experiments to the five supplied labs, including homework extensions. This is a planned implementation checklist, not executed results.
+
 | Model family | Experiments |
 |---|---|
 | Logistic Regression | L1/L2/Elastic Net, C, solvers, interactions, class weights, coefficients and odds ratios |
