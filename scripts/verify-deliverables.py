@@ -14,11 +14,11 @@ for file in sorted((root/'notebooks').glob('*.ipynb')):
     assert executed and not errors,file.name
     report['notebooks'].append(dict(notebook=file.name,cells=len(nb['cells']),code_cells=len(code),executed=executed,errors=errors))
 log=(root/'reports/tests-run.log').read_text(encoding='utf8')
-assert 'Ran 20 tests' in log and log.strip().endswith('OK')
-report.update(unit_tests=20,unit_tests_passed=20,browser_parity=json.loads((root/'reports/browser_parity.json').read_text()),
+assert 'Ran 23 tests' in log and log.strip().endswith('OK')
+report.update(unit_tests=23,unit_tests_passed=23,browser_parity=json.loads((root/'reports/browser_parity.json').read_text()),
               browser_ui_checks=['sample prediction and three-model comparison','edited length_url and changed scores','incomplete JSON rejected'],
               hosted_site='https://phishing-lab-mohammed.vigilantorbit4.chatgpt.site',
               hosted_access='owner-private; sign-in gate observed; authenticated hosted UI verified on 10 sample rows with three-model comparison',
               colab_remote_execution='not performed; both notebooks executed locally')
 path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
-print(len(report['notebooks']),'executed notebooks; 20 passing tests; browser parity recorded')
+print(len(report['notebooks']),'executed notebooks; 23 passing tests; browser parity recorded')

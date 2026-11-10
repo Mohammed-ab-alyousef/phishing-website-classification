@@ -78,6 +78,13 @@
       "errors": 0
     },
     {
+      "notebook": "10_explanations_and_errors.ipynb",
+      "cells": 5,
+      "code_cells": 2,
+      "executed": true,
+      "errors": 0
+    },
+    {
       "notebook": "Phishing_Classification_Project.ipynb",
       "cells": 142,
       "code_cells": 66,
@@ -99,8 +106,8 @@
       "errors": 0
     }
   ],
-  "unit_tests": 20,
-  "unit_tests_passed": 20,
+  "unit_tests": 23,
+  "unit_tests_passed": 23,
   "figure_count": 18,
   "official_models": 3,
   "test_evaluation": "once_after_freeze",

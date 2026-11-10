@@ -50,6 +50,15 @@ export function predictNumeric(raw, info) {
   return {model:info.name,predicted_phishing:score>=info.threshold?1:0,label:score>=info.threshold?'phishing':'legitimate',score,score_type:info.score_type,threshold:info.threshold};
 }
 
+export function explainNumeric(raw, reference, info, features) {
+  const original=predictNumeric(raw,info).score;
+  return features.map((feature,i)=>{
+    const replacement=raw.slice();replacement[i]=reference[i];
+    const replacement_score=predictNumeric(replacement,info).score;
+    return {feature,input_value:raw[i],reference_value:reference[i],replacement_score,score_effect:original-replacement_score};
+  }).sort((a,b)=>Math.abs(b.score_effect)-Math.abs(a.score_effect));
+}
+
 export function parseCSV(text) {
   const rows=[];let row=[],cell='',quoted=false;
   text=text.replace(/^\uFEFF/,'');

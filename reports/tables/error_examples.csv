@@ -1,0 +1,31 @@
+family,outcome,actual,score,predicted,saved_row
+Logistic Regression,False positive,0,0.892481340134201,1,20
+Logistic Regression,False positive,0,0.7755978905108517,1,21
+Logistic Regression,False positive,0,0.6863407604691998,1,26
+Logistic Regression,False positive,0,0.5533503933676863,1,28
+Logistic Regression,False positive,0,0.5980657371843786,1,33
+Logistic Regression,False negative,1,0.46274305395765936,0,10
+Logistic Regression,False negative,1,0.2429877923090098,0,23
+Logistic Regression,False negative,1,0.4602468763172323,0,45
+Logistic Regression,False negative,1,0.4832428359238365,0,65
+Logistic Regression,False negative,1,0.23558871585030255,0,75
+SVM,False positive,0,0.3563876140606421,1,13
+SVM,False positive,0,0.19953254126547348,1,33
+SVM,False positive,0,0.3066724215446799,1,117
+SVM,False positive,0,0.6212257853110572,1,140
+SVM,False positive,0,0.7361174897309671,1,178
+SVM,False negative,1,-0.012616586170037358,0,22
+SVM,False negative,1,-0.4282759570482222,0,23
+SVM,False negative,1,-0.12748007094780256,0,39
+SVM,False negative,1,-0.6849317494095266,0,45
+SVM,False negative,1,-0.06314640287633555,0,55
+Decision Tree,False positive,0,0.8125,1,20
+Decision Tree,False positive,0,0.4838709677419355,1,21
+Decision Tree,False positive,0,0.8260869565217391,1,33
+Decision Tree,False positive,0,0.6129032258064516,1,50
+Decision Tree,False positive,0,0.78125,1,51
+Decision Tree,False negative,1,0.0,0,23
+Decision Tree,False negative,1,0.4,0,44
+Decision Tree,False negative,1,0.1,0,65
+Decision Tree,False negative,1,0.0,0,75
+Decision Tree,False negative,1,0.21621621621621623,0,98

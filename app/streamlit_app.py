@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 from src.inference import (metadata,input_columns,sample_data,validate_frame,predict_frame,
                            compare_models,distribution_notices)
+from src.explanations import explain_record
 
 st.set_page_config(page_title='مختبر التصيّد | تجربة النماذج',page_icon='🛡️',layout='wide')
 st.markdown('''<style>
@@ -48,6 +49,11 @@ def show_predictions(frame,family,all_models):
             st.subheader('مقارنة التوقع نفسه بين النماذج')
             st.dataframe(compare_models(X),width='stretch',hide_index=True)
         st.download_button('تنزيل النتائج CSV',result.to_csv(index=True).encode('utf-8-sig'),'predictions.csv','text/csv',key='download_results')
+        st.subheader('ما الخصائص المؤثرة مقارنة بالمثال المرجعي؟')
+        st.caption('لأول سجل في الدفعة، نستبدل كل خاصية وحدها بقيمتها في المثال 1، ثم نحسب فرق الدرجة. الموجب يرفع درجة التصيّد مقارنة بالاستبدال؛ السالب يخفضها. هذه حساسية محلية، ليست أسبابًا مؤكدة أو مساهمات تجمع إلى النتيجة. قد ينتج عن الاستبدال سجل غير واقعي؛ ولا نقارن حجم الأثر بين النماذج.')
+        explanation=explain_record(X.iloc[:1],family)
+        st.dataframe(explanation.head(10),width='stretch',hide_index=True)
+        st.download_button('تنزيل تفسير الخصائص',explanation.to_csv(index=False).encode('utf-8-sig'),'explanation.csv','text/csv',key='download_explanation')
     except (ValueError,KeyError,TypeError) as exc:st.error(str(exc))
 
 
@@ -100,6 +106,10 @@ elif page=='مقارنة النماذج':
     st.dataframe(result[['family','accuracy','precision','recall','f1','average_precision']].set_index('family').style.format('{:.2%}'),width='stretch')
     st.info('SVM اختير مسبقًا حسب Average Precision. الشجرة أعلى في Accuracy وF1. هذه نتائج اختبار ثابتة وليست قياسًا جديدًا لبيانات ترفعها.')
     st.image(str(ROOT/'reports/figures/confusion_matrices.png'),caption='الأخطاء الصحيحة والخاطئة لكل نموذج')
+    st.subheader('قراءة الأخطاء')
+    st.write('False positive: موقع سليم صُنّف تصيّد. False negative: موقع تصيّد صُنّف سليم. الأمثلة أدناه من التوقعات النهائية المحفوظة، وليست تجارب جديدة.')
+    st.dataframe(pd.read_csv(ROOT/'reports/tables/error_summary.csv'),width='stretch',hide_index=True)
+    st.dataframe(pd.read_csv(ROOT/'reports/tables/error_examples.csv'),width='stretch',hide_index=True)
     ci=ROOT/'reports/tables/confidence_intervals.csv'
     if ci.exists():
         st.subheader('فواصل الثقة 95%')

@@ -6,6 +6,7 @@
 
 ## ابدأ من هنا
 
+- [تفسير التوقع وتحليل الأخطاء — دفتر مشغّل](notebooks/10_explanations_and_errors.ipynb) · [قراءة الأخطاء](reports/ERROR_ANALYSIS.md)
 - [واجهة تجربة خاصة: أدخل بياناتك وشاهد التوقع](https://phishing-lab-mohammed.vigilantorbit4.chatgpt.site)
 - [دفتر العرض المختصر المشغّل](notebooks/Presentation.ipynb) · [نسخة HTML](reports/presentation.html)
 - [دفتر Colab](notebooks/Quick_Start_Colab.ipynb) · [تشغيل الواجهة وColab وإدخال البيانات](docs/WEB_AND_COLAB.md)

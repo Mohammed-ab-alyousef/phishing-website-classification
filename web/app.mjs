@@ -1,4 +1,4 @@
-import {validateRows,predictNumeric,parseCSV,toCSV} from './engine.mjs';
+import {validateRows,predictNumeric,explainNumeric,parseCSV,toCSV} from './engine.mjs';
 const $=id=>document.getElementById(id);
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let bundle,data,mode='sample',family='SVM',manual={},csvRows=null,last=[];
@@ -58,6 +58,9 @@ async function run(){
       const compared=numeric.slice(0,20).flatMap((row,i)=>bundle.models.map(m=>({input_row:i,...predictNumeric(row,m)})));
       $('comparison-result').innerHTML=`<h3>المقارنة على ${Math.min(20,numeric.length)} سجل${numeric.length>20?' — أول 20 فقط':''}</h3><div class="table-scroll"><table>${rowTable(compared)}</table></div>`;
     }else $('comparison-result').innerHTML='';
+    const effects=explainNumeric(numeric[0],validateRows([data.samples[0]],bundle.features)[0],selected,bundle.features);
+    $('explanation').innerHTML=`<h3>لماذا اختلفت الدرجة؟ — أول سجل</h3><p class="hint">نستبدل كل خاصية وحدها بقيمتها في المثال 1. الموجب يرفع درجة التصيّد مقارنة بالاستبدال؛ السالب يخفضها. هذه حساسية محلية وليست سببًا مؤكدًا أو مساهمات تجمع إلى النتيجة. قد ينتج عن الاستبدال سجل غير واقعي. لا تقارن حجم الأثر بين النماذج.</p><div class="table-scroll"><table><thead><tr><th>الخاصية</th><th>قيمتك</th><th>المرجع</th><th>فرق الدرجة</th></tr></thead><tbody>${effects.slice(0,10).map(e=>`<tr><td dir="ltr">${escape(e.feature)}</td><td class="numeric">${e.input_value}</td><td class="numeric">${e.reference_value}</td><td class="numeric">${e.score_effect.toFixed(6)}</td></tr>`).join('')}</tbody></table></div><button id="download-explanation" class="secondary">تنزيل تفسير الخصائص ↓</button>`;
+    $('download-explanation').addEventListener('click',()=>download('explanation.csv',toCSV(effects)));
     $('results').hidden=false;$('results').scrollIntoView({behavior:'smooth',block:'nearest'});
   }catch(error){message('error',error instanceof SyntaxError?'JSON غير صالح: '+error.message:error.message);$('results').hidden=true;}
   finally{$('predict').disabled=false;}
@@ -74,7 +77,10 @@ async function init(){
     for(const id of ['sample-index','manual-index'])$(''+id).innerHTML=data.samples.map((_,i)=>`<option value="${i}">مثال ${i+1}</option>`).join('');
     $('feature-group').innerHTML=Object.keys(data.groups).map(k=>`<option value="${k}">${groupNames[k]}</option>`).join('');
     manual={...data.samples[0]};$('json-input').value=JSON.stringify(data.samples[0],null,2);
-    preview();editFields();modelButtons();comparison();$('predict').disabled=false;
+    preview();editFields();modelButtons();comparison();
+    const errors=await fetch('errors.json').then(r=>{if(!r.ok)throw Error('تعذر تحميل تحليل الأخطاء');return r.json();});
+    $('error-analysis').innerHTML=`<h2>أين أخطأت النماذج؟</h2><p>FP: موقع سليم صُنّف تصيّد. FN: موقع تصيّد صُنّف سليم. هذه توقعات الاختبار المحفوظة؛ لم نعد التدريب أو الاختبار.</p><div class="table-scroll"><table><thead><tr><th>النموذج</th><th>الحالة</th><th>العدد</th><th>النسبة داخل الفئة الحقيقية</th></tr></thead><tbody>${errors.summary.map(r=>`<tr><td dir="ltr">${escape(r.family)}</td><td dir="ltr">${escape(r.outcome)}</td><td>${r.count}</td><td>${pct(r.share_of_actual_class)}</td></tr>`).join('')}</tbody></table></div><h3>أمثلة أخطاء محفوظة</h3><p class="hint">أول خمسة أخطاء من كل نوع لكل نموذج. رقم الصف يخص ملف التوقعات المحفوظ، وليس المصدر الخام. درجة SVM ليست احتمالًا.</p><div class="table-scroll"><table><thead><tr><th>النموذج</th><th>الصف المحفوظ</th><th>الحالة</th><th>الحقيقة</th><th>التوقع</th><th>الدرجة</th></tr></thead><tbody>${errors.examples.map(r=>`<tr><td dir="ltr">${escape(r.family)}</td><td>${r.saved_row}</td><td dir="ltr">${escape(r.outcome)}</td><td>${r.actual}</td><td>${r.predicted}</td><td class="numeric">${r.score.toFixed(5)}</td></tr>`).join('')}</tbody></table></div>`;
+    $('predict').disabled=false;
   }catch(error){message('error','تعذر تجهيز التجربة: '+error.message);$('load-status').textContent='تعذر التحميل';}
 }
 document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>{
@@ -96,4 +102,10 @@ $('csv-file').addEventListener('change',async event=>{
   catch(error){csvRows=null;message('error',error.message);$('csv-info').textContent='تعذر قراءة الملف. استخدم القالب المرفق.';}
 });
 $('predict').addEventListener('click',run);
+document.querySelectorAll('[data-jump-model]').forEach(button=>button.addEventListener('click',()=>{
+  if(!bundle)return;
+  family=button.dataset.jumpModel;modelButtons();
+  const target=[...$('model-options').querySelectorAll('button')].find(el=>el.dataset.model===family);
+  target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true});
+}));
 init();
