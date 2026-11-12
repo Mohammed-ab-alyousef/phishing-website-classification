@@ -54,7 +54,7 @@ markdown('''
 
 ## من رابط البيانات إلى تدريب النماذج ومقارنة النتائج
 
-**المقرر:** CSC418 — Machine Learning  
+**المقرر:** CSC418 — Machine Learning\x20\x20
 **المراجع التعليمية:** Lab 2 Data Preparation، Lab 3 Feature Selection، Lab 5 SVM، Lab 6 Linear and Logistic Regression، Lab 7 Decision Trees.
 
 ### أهداف التعلّم
