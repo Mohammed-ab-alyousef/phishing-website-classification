@@ -19,6 +19,6 @@ report.update(unit_tests=23,unit_tests_passed=23,browser_parity=json.loads((root
               browser_ui_checks=['sample prediction and three-model comparison','edited length_url and changed scores','incomplete JSON rejected'],
               hosted_site='https://phishing-lab-mohammed.vigilantorbit4.chatgpt.site',
               hosted_access='owner-private; sign-in gate observed; authenticated hosted UI verified on 10 sample rows with three-model comparison',
-              colab_remote_execution='not performed; both notebooks executed locally')
+              colab_remote_execution='not performed; all Colab-targeted notebooks executed locally; standalone 50-step lab downloads Kaggle directly')
 path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
 print(len(report['notebooks']),'executed notebooks; 23 passing tests; browser parity recorded')

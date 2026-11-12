@@ -92,6 +92,13 @@
       "errors": 0
     },
     {
+      "notebook": "Phishing_Colab_Lab.ipynb",
+      "cells": 158,
+      "code_cells": 50,
+      "executed": true,
+      "errors": 0
+    },
+    {
       "notebook": "Presentation.ipynb",
       "cells": 18,
       "code_cells": 9,
@@ -141,5 +148,5 @@
   ],
   "hosted_site": "https://phishing-lab-mohammed.vigilantorbit4.chatgpt.site",
   "hosted_access": "owner-private; sign-in gate observed; authenticated hosted UI verified on 10 sample rows with three-model comparison",
-  "colab_remote_execution": "not performed; both notebooks executed locally"
+  "colab_remote_execution": "not performed; all Colab-targeted notebooks executed locally; standalone 50-step lab downloads Kaggle directly"
 }

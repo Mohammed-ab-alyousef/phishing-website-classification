@@ -6,10 +6,11 @@
 
 ## ابدأ من هنا
 
+- **[دفتر Colab الكامل بأسلوب اللابات — 50 خطوة](notebooks/Phishing_Colab_Lab.ipynb)** · [دليل تشغيله](docs/COLAB_LAB_GUIDE.md) · [فتح في Colab](https://colab.research.google.com/github/Mohammed-ab-alyousef/phishing-website-classification/blob/main/notebooks/Phishing_Colab_Lab.ipynb)
 - [تفسير التوقع وتحليل الأخطاء — دفتر مشغّل](notebooks/10_explanations_and_errors.ipynb) · [قراءة الأخطاء](reports/ERROR_ANALYSIS.md)
 - [واجهة تجربة خاصة: أدخل بياناتك وشاهد التوقع](https://phishing-lab-mohammed.vigilantorbit4.chatgpt.site)
 - [دفتر العرض المختصر المشغّل](notebooks/Presentation.ipynb) · [نسخة HTML](reports/presentation.html)
-- [دفتر Colab](notebooks/Quick_Start_Colab.ipynb) · [تشغيل الواجهة وColab وإدخال البيانات](docs/WEB_AND_COLAB.md)
+- [دفتر العرض المختصر القديم لـColab — يتطلب ZIP](notebooks/Quick_Start_Colab.ipynb) · [تشغيل الواجهة وإدخال البيانات](docs/WEB_AND_COLAB.md)
 - [بطاقة النموذج وحدود الاستخدام](docs/MODEL_CARD.md)
 - [الدفتر الكامل المشغّل](notebooks/Phishing_Classification_Project.ipynb)
 - [التقرير القابل للفتح في المتصفح](reports/project_report.html)

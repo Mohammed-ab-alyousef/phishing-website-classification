@@ -1,0 +1,15 @@
+{
+  "notebook": "notebooks/Phishing_Colab_Lab.ipynb",
+  "cells": 158,
+  "code_cells": 50,
+  "executed_code_cells": 50,
+  "errors": 0,
+  "inline_figures": 14,
+  "html_outputs": 60,
+  "download": "Kaggle URL executed; source SHA256 verified",
+  "split": "exact original membership fingerprints checked for train, validation and test",
+  "execution_environment": "local Python 3.12; remote Colab installation/execution not performed",
+  "official_model_hashes_unchanged": true,
+  "new_test_predictions": false,
+  "sha256": "1029c7ec4c5b99f649e44d189af8dda22fe13758427a66ee3d11980f5079174c"
+}
