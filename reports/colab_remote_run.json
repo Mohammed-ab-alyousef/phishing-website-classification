@@ -1,0 +1,16 @@
+{
+  "verified_on": "2026-11-12",
+  "notebook_url": "https://colab.research.google.com/drive/1f9Wq2RxYmAnOmFcZRTBdP01G-sZ4ln08",
+  "environment": "Google Colab, Python 3.13.18, CPU runtime",
+  "initial_stop": "Bootstrap detected already imported libraries with versions different from newly installed versions; requested session restart.",
+  "resolution": "Used Runtime > Restart session and run all; no analysis-code changes needed.",
+  "executed_cells_observed": 50,
+  "execution_counters_observed": "1 through 50",
+  "unresolved_errors_observed": 0,
+  "models_saved_and_reload_checked": ["Logistic Regression", "SVM", "Decision Tree"],
+  "session_output_archive": "/content/phishing_lab_session_outputs.zip",
+  "drive_save_status": "Saved successfully! observed after Ctrl+S",
+  "verification_method": "Colab browser UI, live output and execution state; not inferred from local notebook outputs",
+  "official_models_modified": false,
+  "official_test_reopened": false
+}

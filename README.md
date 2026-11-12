@@ -6,7 +6,7 @@
 
 ## ابدأ من هنا
 
-- **[دفتر Colab الكامل بأسلوب اللابات — 50 خطوة](notebooks/Phishing_Colab_Lab.ipynb)** · [دليل تشغيله](docs/COLAB_LAB_GUIDE.md) · [فتح في Colab](https://colab.research.google.com/github/Mohammed-ab-alyousef/phishing-website-classification/blob/main/notebooks/Phishing_Colab_Lab.ipynb)
+- **[دفتر Colab الكامل بأسلوب اللابات — 50 خطوة](notebooks/Phishing_Colab_Lab.ipynb)** · [نسختك المحفوظة على Colab](https://colab.research.google.com/drive/1f9Wq2RxYmAnOmFcZRTBdP01G-sZ4ln08) · [دليل تشغيله](docs/COLAB_LAB_GUIDE.md). تم تشغيل الخلايا الخمسين على Colab بنجاح بعد إعادة تشغيل جلسة المكتبات؛ [سجل التحقق](reports/colab_remote_run.json).
 - [تفسير التوقع وتحليل الأخطاء — دفتر مشغّل](notebooks/10_explanations_and_errors.ipynb) · [قراءة الأخطاء](reports/ERROR_ANALYSIS.md)
 - [واجهة تجربة خاصة: أدخل بياناتك وشاهد التوقع](https://phishing-lab-mohammed.vigilantorbit4.chatgpt.site)
 - [دفتر العرض المختصر المشغّل](notebooks/Presentation.ipynb) · [نسخة HTML](reports/presentation.html)
