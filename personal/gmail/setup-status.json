@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-30",
+  "script_project_id": "1o5eE00NKeEcfzp2oO4Ql7CInqK5cKyYVdepT4ylaYhM37OitY05FAzXF",
+  "editor_url": "https://script.google.com/home/projects/1o5eE00NKeEcfzp2oO4Ql7CInqK5cKyYVdepT4ylaYhM37OitY05FAzXF/edit",
+  "title": "مختبر التصيّد Gmail",
+  "owner_account_verified_in_ui": true,
+  "code_saved": true,
+  "manifest_saved": true,
+  "gmail_advanced_service_visible": true,
+  "local_checks_passed": 16,
+  "status": "Awaiting owner review of Google unverified-app warning and OAuth permissions",
+  "oauth_access_granted": false,
+  "model_prepared_in_google": false,
+  "live_preview_completed": false,
+  "periodic_trigger_enabled": false,
+  "next_steps": [
+    "Owner reviews Google security warning and requested account permissions",
+    "Select prepareGmailLab and verify selected function before Run",
+    "Run previewGmailLab and inspect aggregate output only",
+    "Run startGmailLab and verify one periodic trigger",
+    "Run gmailLabStatus and verify live scan without sending test messages"
+  ]
+}
