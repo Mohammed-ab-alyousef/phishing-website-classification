@@ -1,0 +1,9 @@
+{
+  "checks": 16,
+  "passed": true,
+  "parserSupported": 3004,
+  "parserSentForReview": 0,
+  "scoreTolerance": 1e-10,
+  "liveGmailAccess": false,
+  "triggerActivated": false
+}
