@@ -1,0 +1,199 @@
+{
+  "title": "Comparing Machine Learning Models for Phishing Website Classification",
+  "abstract": "This course project compares logistic regression, a support vector machine, and a decision tree for binary phishing website classification. The published small benchmark contains 58,645 records with 111 predictors and a naturally near-balanced target distribution. Identical predictor vectors were grouped before a 60/20/20 training, validation, and test split. Missing-value processing, scaling, and model tuning were fitted within training folds to limit information leakage. Each family received an eight-candidate search using five grouped folds; validation data supplied decision thresholds. The support vector machine, implemented with a 300-component radial basis function approximation, was selected before test evaluation by cross-validation average precision. On 11,728 held-out records, it achieved 91.89% accuracy, 92.20% F1, and 97.66% average precision. The decision tree achieved the highest accuracy and F1, at 92.73% and 93.14%, while its average precision was lower at 96.75%. These results distinguish ranking performance from performance at a selected threshold. The study provides reproducible notebooks and fitted pipelines, but historical feature vectors do not establish reliability on future websites or constitute an operational email security system.",
+  "keywords": "Average precision, Decision trees, Logistic regression, Phishing detection, Support vector machines",
+  "blocks": [
+    [
+      "h1",
+      "Introduction"
+    ],
+    [
+      "p",
+      "Phishing websites imitate legitimate services to obtain sensitive information. Website classification can support the identification of suspicious pages by learning patterns in numerical features extracted from website addresses and associated information. The benchmark introduced by Vrbančič, Fister Jr., and Podgorelec supplies labeled website feature vectors for this purpose [1]. The present project evaluates a conventional supervised learning workflow on its published small variant rather than claiming a new detection algorithm."
+    ],
+    [
+      "p",
+      "The aim is to connect the CSC3303 laboratory topics to one reproducible classification problem. We compare logistic regression (LR), a support vector machine (SVM), and a decision tree (DT). The comparison includes data preparation, feature selection experiments, hyperparameter tuning, threshold selection, and final evaluation. A central question is whether the model that ranks phishing records most effectively also gives the best binary decisions at its selected threshold. We specify the ranking criterion before evaluating the held-out test partition."
+    ],
+    [
+      "h1",
+      "Methods and Procedures"
+    ],
+    [
+      "h2",
+      "Dataset and target distribution"
+    ],
+    [
+      "p",
+      "We obtained dataset_small.csv from the Kaggle mirror [2] and documented its original Mendeley Data source [3]. The source contains 58,645 records and 111 candidate predictors. The target phishing is encoded as 0 for legitimate and 1 for phishing. There are 27,998 legitimate records (47.74%) and 30,647 phishing records (52.26%). This is the published distribution; no local oversampling or undersampling was used to manufacture balance. A classifier predicting the more common class for every record would obtain about 52.26% accuracy on the complete source."
+    ],
+    [
+      "p",
+      "The input consists of precomputed numerical measurements, including address lengths, character counts in address components, and external lookup attributes. The target is excluded from predictors. An audit found no blank cells but did identify 1,240 additional identical full rows and several fields using −1 as a sentinel. A numeric value can therefore represent absence or an unavailable measurement even when the CSV cell is populated. Its interpretation must precede imputation."
+    ],
+    [
+      "h2",
+      "Partitioning and leakage prevention"
+    ],
+    [
+      "p",
+      "We used an approximately stratified 60/20/20 split with seed 42. A SHA-256 fingerprint of each complete predictor vector defined its group. All copies of a vector were assigned to the same partition, including groups with conflicting target labels. The resulting training, validation, and test sizes were 35,187, 11,730, and 11,728 records. Table I gives the class counts. Grouping prevents identical inputs from appearing across development and evaluation partitions; it does not ensure separation of websites that share a domain."
+    ],
+    [
+      "table",
+      "splits"
+    ],
+    [
+      "p",
+      "The raw source and split manifests were retained. All learned transformations were fitted inside the training portion of each cross-validation fold. Validation was reserved for threshold selection and the declared tie-breaker. Final model identities, fitted pipelines, and thresholds were frozen before test evaluation. No model was refitted using validation records after its threshold was chosen. Test results were then retained as saved predictions to avoid repeated fitting or threshold optimization against the test labels."
+    ],
+    [
+      "h2",
+      "Semantic preparation and feature processing"
+    ],
+    [
+      "p",
+      "The opaque autonomous system number field, asn_ip, was excluded from the default pipeline because treating an identifier as an ordered numerical measurement imposes an unsupported distance relationship. Encoded alternatives were examined in development experiments. For absent directory, file, and parameter components, structural −1 values were replaced with neutral zeros and three component-absence flags were added. Remaining unavailable measurements were represented as missing values. Training-fitted median imputation and missingness indicators completed the numerical matrix."
+    ],
+    [
+      "p",
+      "This processing produced 122 transformed columns for LR and DT. StandardScaler was fitted for LR and SVM; the tree used unscaled inputs. The SVM subsequently mapped the prepared inputs to 300 kernel approximation components. These components are constructed variables, not 300 original dataset attributes. Keeping the transformation and estimator in a single pipeline ensured that the same operations were applied during validation, testing, and subsequent inference."
+    ],
+    [
+      "h2",
+      "Feature selection and laboratory experiments"
+    ],
+    [
+      "p",
+      "The development stage explored filter and wrapper selection, recursive feature elimination, and model-specific interpretation. A common set of 171 configurations, comprising 57 per model family, was evaluated with five grouped folds on a shared training-only sample of approximately 1,600 records. More expensive forward, backward, and recursive elimination searches used about 600 records. Exhaustive selection covered all 63 nonempty subsets of six candidate features on about 300 training records. These small searches illustrate the laboratory methods; their selected maximum scores are not unbiased final performance estimates."
+    ],
+    [
+      "p",
+      "A nested pilot used three outer and three inner folds for each family, producing nine outer evaluations. Twenty bootstrap runs explored feature-selection or coefficient stability, while 30 runs examined unrestricted-tree structure. These exercises provided evidence about sensitivity and computational cost. They were not all stacked into the final pipeline. In the bounded official search, no additional feature selector displaced the retained prepared feature set. Synthetic regression, multiclass, and imbalance demonstrations were kept outside the official binary comparison."
+    ],
+    [
+      "h2",
+      "Model families and computational budget"
+    ],
+    [
+      "p",
+      "LR provides a regularized linear baseline with interpretable signed coefficients on scaled inputs. Its selected configuration used L2 regularization, the liblinear solver, and C = 0.1. SVMs learn margin-based decision functions [4]. Exact kernels were explored on bounded training samples, but the full-data exact SVC search was stopped before test access because of computational cost. The official SVM search therefore compared scalable linear and approximate nonlinear alternatives."
+    ],
+    [
+      "p",
+      "The selected nonlinear SVM used a Nyström radial basis function (RBF) mapping with gamma = 0.01 and 300 components, followed by LinearSVC with C = 10 and a maximum of 10,000 iterations. The mapping approximates a kernel using a basis sampled from training data [5]. It is not an exact kernel SVC and does not provide an exact SVC support-vector count. DT used the Gini criterion, no fixed maximum depth, and a minimum of 20 samples per leaf. The leaf constraint limits very small terminal groups while preserving nonlinear splits."
+    ],
+    [
+      "h2",
+      "Official tuning and selection rule"
+    ],
+    [
+      "p",
+      "The official search evaluated eight candidates for each family with five grouped folds on the full training partition, giving 120 cross-validation fits. The primary criterion was mean average precision (AP); validation F1 was reserved as a tie-breaker. AP summarizes precision across increasing recall using score ordering, whereas F1 describes binary predictions at a particular threshold. We used scikit-learn pipelines and estimators [6]. The best cross-validation AP values were 0.96603 for LR, 0.97742 for SVM, and 0.96649 for DT. SVM was consequently selected before the final test."
+    ],
+    [
+      "p",
+      "Each selected configuration was refitted on training data only. Validation supplied thresholds of 0.52518 for LR, 0.05803 for SVM, and 0.42857 for DT. The SVM threshold applies to its decision-function score, not to a calibrated probability. LR and DT thresholds apply to their positive-class probability estimates. Model configuration and threshold selection remained separate from final test assessment. The selected configuration scores can still be optimistic because each is the maximum of a search."
+    ],
+    [
+      "h2",
+      "Evaluation and uncertainty"
+    ],
+    [
+      "p",
+      "True positives (TP) and true negatives (TN) are correctly classified phishing and legitimate records; false positives (FP) and false negatives (FN) are their respective errors. With N as the total number of records, for phishing as the positive class, precision is TP/(TP + FP), recall is TP/(TP + FN), and F1 is 2TP/(2TP + FP + FN). Specificity is TN/(TN + FP), measuring legitimate records correctly accepted. Accuracy is (TP + TN)/N. We also report AP and the area under the receiver operating characteristic curve (ROC AUC). AP follows the scikit-learn definition; it is not the trapezoidal area under a precision–recall curve."
+    ],
+    [
+      "p",
+      "After freezing the evaluation, we estimated percentile 95% confidence intervals using 400 bootstrap samples of predictor groups from saved test predictions. A paired analysis resampled the same groups for both compared models. This procedure reflects variation in the available test population for fixed fitted models. It does not account for retraining variation, temporal drift, or changes in the prevalence of phishing in an operational inbox."
+    ],
+    [
+      "h1",
+      "Results"
+    ],
+    [
+      "h2",
+      "Held out comparison"
+    ],
+    [
+      "p",
+      "Table II reports final performance on 11,728 records, including 5,599 legitimate and 6,129 phishing examples. LR achieved 90.08% accuracy and 90.49% F1. SVM improved these values to 91.89% and 92.20%, with the highest AP of 97.66%. DT achieved the highest accuracy and F1, at 92.73% and 93.14%, while its AP was 96.75%. The ROC AUC values were 96.31%, 97.46%, and 97.25% for LR, SVM, and DT respectively."
+    ],
+    [
+      "table",
+      "metrics"
+    ],
+    [
+      "p",
+      "The result depends on the performance objective. Under the predeclared AP criterion, SVM remains the selected model. DT is the strongest model for accuracy and F1 at the validation-selected operating points. Replacing AP with accuracy only after observing test results would change the selection rule retrospectively. Fig. 1 shows the saved precision–recall curves and helps distinguish the score-ranking comparison from the single-threshold metrics."
+    ],
+    [
+      "figure",
+      "pr"
+    ],
+    [
+      "h2",
+      "Classification errors"
+    ],
+    [
+      "p",
+      "Fig. 2 shows the selected SVM confusion matrix. It correctly classified 5,618 phishing records and 5,159 legitimate records, while missing 511 phishing records and flagging 440 legitimate records. Its phishing recall was 91.66% and its legitimate recall, or specificity, was 92.14%. These similar recalls show no severe collapse toward one target class on this test, although balanced class counts alone cannot establish fairness or future reliability."
+    ],
+    [
+      "figure",
+      "cm"
+    ],
+    [
+      "p",
+      "LR produced 571 false positives and 593 false negatives. DT reduced false negatives to 339 but produced 514 false positives. Relative to SVM, DT detected 172 additional phishing records while incorrectly flagging 74 additional legitimate records. This tradeoff matters when choosing an operating policy: missed phishing and unnecessary warnings have different consequences. Their relative costs were not measured in this course study, so the test results do not determine a universal deployment threshold."
+    ],
+    [
+      "h2",
+      "Uncertainty and reproducibility"
+    ],
+    [
+      "p",
+      "The group-bootstrap 95% interval for SVM accuracy was 91.40–92.39%, and its AP interval was 97.41–97.91%. DT accuracy ranged from 92.24% to 93.22%, and AP from 96.31% to 97.14%. The paired DT-minus-SVM accuracy difference was +0.84 percentage points, with an interval of +0.35 to +1.31 points. Its AP difference was −0.90 points, with an interval of −1.30 to −0.55 points. These conditional comparisons reinforce the distinction between thresholded decisions and ranking."
+    ],
+    [
+      "p",
+      "The evidence package contains the preserved source, group split manifests, experiment tables, executed notebooks, fitted pipelines, and model checksums in a private GitHub repository. Jupyter and Colab notebooks explain each stage and display outputs. The official results in this paper come from the frozen full-training pipeline; smaller interactive teaching runs have their own computational settings and are not substitutes for those results. Subsequent graphs and bootstrap summaries used saved test predictions without new fitting or threshold tuning."
+    ],
+    [
+      "h1",
+      "Discussion and Limitations"
+    ],
+    [
+      "p",
+      "This comparison shows that additional model flexibility can improve performance over a regularized linear baseline on the available feature table. However, the selected feature set and approximation settings reflect a bounded computational budget. Small exploratory samples, repeated comparisons, and maxima selected from search grids should not be interpreted as conclusive evidence that every tested laboratory technique improves prediction. Reported experiment warnings were retained in the project evidence rather than silently removed."
+    ],
+    [
+      "p",
+      "The benchmark is historical and assembled from particular legitimate and phishing source collections. Grouping identical vectors limits one form of leakage, but the published feature table lacks full address strings and timestamps needed for domain-separated or future-time evaluation. External lookup fields can also encode collection artifacts. A strong held-out result within this dataset therefore does not demonstrate generalization to newly registered domains or current attacks."
+    ],
+    [
+      "p",
+      "The fitted academic models require all 111 source input fields. They do not directly inspect a raw email, scan an attachment for malware, or establish that a website is safe. An operational service would need reliable feature extraction, current independent validation, suitable probability calibration where required, and monitoring of false alarms under realistic prevalence. Automatic Gmail integration is a separate application objective and is not included in the experimental claims of this report."
+    ],
+    [
+      "h1",
+      "Conclusion"
+    ],
+    [
+      "p",
+      "We implemented a reproducible comparison of three classification families using a naturally near-balanced phishing benchmark. Grouped partitioning, fold-fitted preparation, validation-only threshold selection, and freezing before test access made the evaluation easier to audit. SVM achieved the highest AP at 97.66%, while DT achieved the highest accuracy and F1 at 92.73% and 93.14%. The principal finding is that ranking quality and binary operating-point performance can favor different models. Future work should validate on recent domain-separated data and assess practical error costs before using these models for automatic security decisions."
+    ],
+    [
+      "refs",
+      "References"
+    ]
+  ],
+  "references": [
+    "G. Vrbančič, I. Fister Jr., and V. Podgorelec, “Datasets for phishing websites detection,” Data in Brief, vol. 33, article 106438, 2020. doi: 10.1016/j.dib.2020.106438.",
+    "Ashiksanyo, “Phishing Websites Dataset,” Kaggle, dataset mirror. Available: https://www.kaggle.com/datasets/ashiksanyo/phishing-websites-dataset. Accessed: Nov. 30, 2026.",
+    "G. Vrbančič, “Phishing Websites Dataset,” Mendeley Data, version 1, 2020. doi: 10.17632/72ptz43s9v.1.",
+    "C. Cortes and V. Vapnik, “Support-vector networks,” Machine Learning, vol. 20, pp. 273–297, 1995. doi: 10.1007/BF00994018.",
+    "Scikit-learn developers, “Nystroem,” scikit-learn documentation. Available: https://scikit-learn.org/stable/modules/generated/sklearn.kernel_approximation.Nystroem.html. Accessed: Nov. 30, 2026.",
+    "F. Pedregosa et al., “Scikit-learn: Machine Learning in Python,” Journal of Machine Learning Research, vol. 12, no. 85, pp. 2825–2830, 2011. Available: https://jmlr.org/papers/v12/pedregosa11a.html."
+  ]
+}

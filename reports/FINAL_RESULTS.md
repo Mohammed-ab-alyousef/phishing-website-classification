@@ -50,7 +50,7 @@ Executed notebooks, a combined project notebook, tables, figures, three small fi
 
 ## Limitations and next academic step
 
-Historical benchmark and selected source collections; no live URL feature extractor; no future-time/domain-independent external validation; potential source/lookup artifacts; many exploratory comparisons and small pilot samples; convergence/constant-feature warnings are retained in tables; no claim that every experiment improves accuracy. Synthetic regression/multiclass/imbalance examples are outside the official binary comparison. The professor's research-report template is pending, so this is a completed technical project and evidence package rather than a claim of compliance with an unseen report rubric.
+Historical benchmark and selected source collections; no live URL feature extractor; no future-time/domain-independent external validation; potential source/lookup artifacts; many exploratory comparisons and small pilot samples; convergence/constant-feature warnings are retained in tables; no claim that every experiment improves accuracy. Synthetic regression/multiclass/imbalance examples are outside the official binary comparison. The supplied professor's template has now been used to prepare the [CSC3303 Word report](course/Phishing_Classification_CSC3303_Report.docx), with all four pages visually reviewed. It is ready for student review; no instructor submission has been made.
 
 ## Uncertainty supplement
 
