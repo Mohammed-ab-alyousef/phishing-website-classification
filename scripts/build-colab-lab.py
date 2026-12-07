@@ -52,6 +52,8 @@ def step(title,lab,purpose,code,read):
 markdown('''
 # مختبر التصيّد — مشروع Machine Learning كامل على Colab
 
+> التوسعة الأحدث لجميع عائلات التصنيف: [All_Classification_Colab.ipynb](All_Classification_Colab.ipynb). هذا الدفتر يحتفظ بالمقارنة الثلاثية الأصلية.
+
 ## من رابط البيانات إلى تدريب النماذج ومقارنة النتائج
 
 **المقرر:** CSC418 — Machine Learning\x20\x20

@@ -1,0 +1,341 @@
+{
+  "source_sha256": "9708bef7521831cfb2715dff973dd3d9fa63db427220b049f8d5745bdc8cbc37",
+  "train_rows": 35187,
+  "validation_rows": 11730,
+  "core_specs": [
+    [
+      "dummy",
+      "Dummy majority baseline",
+      "Baseline",
+      "2:101",
+      false,
+      "DummyClassifier(strategy='most_frequent')"
+    ],
+    [
+      "logistic",
+      "Logistic Regression",
+      "Logistic Regression",
+      "2:117;3:28;6:70",
+      true,
+      "LogisticRegression(C=.1, solver='liblinear', max_iter=5000, random_state=42)"
+    ],
+    [
+      "tree",
+      "Decision Tree",
+      "Decision Tree",
+      "7:41,46,50",
+      false,
+      "DecisionTreeClassifier(min_samples_leaf=20, random_state=42)"
+    ],
+    [
+      "svm_rbf_approx",
+      "SVM RBF approximation",
+      "SVM",
+      "5:24 (scalable adaptation)",
+      true,
+      "Pipeline([('rbf', Nystroem(gamma=.01, n_components=300, random_state=42)), ('svm', LinearSVC(C=10, max_iter=20000, random_state=42))])"
+    ],
+    [
+      "linear_svm",
+      "LinearSVC",
+      "SVM",
+      "5:24,40",
+      true,
+      "LinearSVC(C=1, max_iter=20000, random_state=42)"
+    ],
+    [
+      "knn",
+      "K Nearest Neighbours",
+      "KNN",
+      "2:86;3:26;5:73;6:85;7:67",
+      true,
+      "KNeighborsClassifier(n_neighbors=15, weights='distance', n_jobs=2)"
+    ],
+    [
+      "naive_bayes",
+      "Gaussian Naive Bayes",
+      "Naive Bayes",
+      "5:73;7:67",
+      true,
+      "GaussianNB(var_smoothing=1e-9)"
+    ],
+    [
+      "perceptron",
+      "Perceptron",
+      "Perceptron",
+      "5:13",
+      true,
+      "Perceptron(max_iter=5000, tol=1e-3, random_state=42)"
+    ],
+    [
+      "sgd_hinge",
+      "SGD hinge",
+      "SGDClassifier",
+      "5:24",
+      true,
+      "SGDClassifier(loss='hinge', alpha=1e-4, max_iter=5000, tol=1e-4, random_state=42)"
+    ],
+    [
+      "sgd_log",
+      "SGD logistic",
+      "SGDClassifier",
+      "6:83",
+      true,
+      "SGDClassifier(loss='log_loss', alpha=1e-4, max_iter=5000, tol=1e-4, random_state=42)"
+    ],
+    [
+      "mlp",
+      "Neural Network MLP",
+      "MLP",
+      "5:73",
+      true,
+      "MLPClassifier(hidden_layer_sizes=(32,), alpha=1., max_iter=400, tol=1e-3, early_stopping=False, random_state=42)"
+    ],
+    [
+      "forest",
+      "Random Forest",
+      "Random Forest",
+      "3:86;5:73;6:85;7:67,71",
+      false,
+      "RandomForestClassifier(n_estimators=100, min_samples_leaf=5, random_state=42, n_jobs=2)"
+    ],
+    [
+      "bagging",
+      "Bagging Trees",
+      "Bagging",
+      "7:67",
+      false,
+      "BaggingClassifier(estimator=DecisionTreeClassifier(min_samples_leaf=5), n_estimators=50, random_state=42, n_jobs=2)"
+    ],
+    [
+      "boosting",
+      "Gradient Boosting",
+      "Gradient Boosting",
+      "7:67",
+      false,
+      "GradientBoostingClassifier(n_estimators=100, max_depth=3, random_state=42)"
+    ]
+  ],
+  "bounded_specs": [
+    [
+      "ref_logistic",
+      "Logistic reference",
+      "Logistic Regression",
+      "6:70",
+      true,
+      "LogisticRegression(C=.1, solver='liblinear', max_iter=5000, random_state=42)"
+    ],
+    [
+      "ref_approx",
+      "Approximate SVM reference",
+      "SVM",
+      "5:24 adaptation",
+      true,
+      "Pipeline([('rbf', Nystroem(gamma=.01, n_components=300, random_state=42)), ('svm', LinearSVC(C=10, max_iter=20000, random_state=42))])"
+    ],
+    [
+      "svc_linear_3",
+      "Exact SVC linear",
+      "SVM",
+      "5:33,42",
+      true,
+      "SVC(kernel='linear', degree=3, coef0=0, C=1, gamma='scale', max_iter=50000)"
+    ],
+    [
+      "svc_rbf_3",
+      "Exact SVC rbf",
+      "SVM",
+      "5:33,42",
+      true,
+      "SVC(kernel='rbf', degree=3, coef0=0, C=1, gamma='scale', max_iter=50000)"
+    ],
+    [
+      "svc_poly_2",
+      "Exact SVC poly degree 2",
+      "SVM",
+      "5:33,42",
+      true,
+      "SVC(kernel='poly', degree=2, coef0=1, C=1, gamma='scale', max_iter=50000)"
+    ],
+    [
+      "svc_poly_3",
+      "Exact SVC poly degree 3",
+      "SVM",
+      "5:33,42",
+      true,
+      "SVC(kernel='poly', degree=3, coef0=1, C=1, gamma='scale', max_iter=50000)"
+    ],
+    [
+      "svc_sigmoid_3",
+      "Exact SVC sigmoid",
+      "SVM",
+      "5:33,42",
+      true,
+      "SVC(kernel='sigmoid', degree=3, coef0=0, C=1, gamma='scale', max_iter=50000)"
+    ],
+    [
+      "ovr",
+      "One versus Rest SVC",
+      "SVM wrapper",
+      "5:65",
+      true,
+      "SVC(kernel='rbf', C=1, max_iter=50000)"
+    ],
+    [
+      "ovo",
+      "One versus One SVC",
+      "SVM wrapper",
+      "5:65",
+      true,
+      "SVC(kernel='rbf', C=1, max_iter=50000)"
+    ],
+    [
+      "cal_svc",
+      "Sigmoid calibrated SVC",
+      "Calibration",
+      "5:58",
+      true,
+      "SVC(kernel='rbf', C=1, max_iter=50000)"
+    ],
+    [
+      "cal_linear",
+      "Isotonic calibrated LinearSVC",
+      "Calibration",
+      "5:58",
+      true,
+      "LinearSVC(C=1, max_iter=20000, random_state=42)"
+    ],
+    [
+      "svc_probability",
+      "SVC built in probability",
+      "SVM",
+      "5:58",
+      true,
+      "SVC(kernel='rbf', C=1, probability=True, random_state=42, max_iter=50000)"
+    ]
+  ],
+  "split_manifest": {
+    "dataset": "Phishing Websites Dataset \u00e2\u20ac\u201d published small variant",
+    "source_rows": 58645,
+    "candidate_predictors": 111,
+    "target": "phishing",
+    "labels": {
+      "0": "legitimate",
+      "1": "phishing"
+    },
+    "class_counts": {
+      "0": 27998,
+      "1": 30647
+    },
+    "seed": 42,
+    "method": "SHA256 predictor groups, target-stratified approximate 60/20/20; mixed-label groups kept together",
+    "source_sha256": "2252b0d69252301880b1c87fe34b4f7fa646edaab67e3fc16f7779245085a492",
+    "split_sha256": {
+      "train": "ea51c7af9562ea78bf835170133f7676fec91b1e512ea338e21a770f773e134c",
+      "validation": "f41595c02507f22bfdbab8cebfc0e31994b9590f34f7dc84586f2c6fb36ab7c8",
+      "test": "9726f783eb3988f11d1c89c98f791184ff187bdeb0b458323a714eb8953ba1a9"
+    },
+    "partitions": {
+      "train": {
+        "rows": 35187,
+        "legitimate": 16799,
+        "phishing": 18388,
+        "groups": 34402
+      },
+      "validation": {
+        "rows": 11730,
+        "legitimate": 5600,
+        "phishing": 6130,
+        "groups": 11469
+      },
+      "test": {
+        "rows": 11728,
+        "legitimate": 5599,
+        "phishing": 6129,
+        "groups": 11528
+      }
+    },
+    "unique_predictor_groups": 57399,
+    "extra_exact_duplicate_rows": 1240,
+    "blank_cells": 0,
+    "columns_with_minus_one": [
+      "qty_dot_directory",
+      "qty_hyphen_directory",
+      "qty_underline_directory",
+      "qty_slash_directory",
+      "qty_questionmark_directory",
+      "qty_equal_directory",
+      "qty_at_directory",
+      "qty_and_directory",
+      "qty_exclamation_directory",
+      "qty_space_directory",
+      "qty_tilde_directory",
+      "qty_comma_directory",
+      "qty_plus_directory",
+      "qty_asterisk_directory",
+      "qty_hashtag_directory",
+      "qty_dollar_directory",
+      "qty_percent_directory",
+      "directory_length",
+      "qty_dot_file",
+      "qty_hyphen_file",
+      "qty_underline_file",
+      "qty_slash_file",
+      "qty_questionmark_file",
+      "qty_equal_file",
+      "qty_at_file",
+      "qty_and_file",
+      "qty_exclamation_file",
+      "qty_space_file",
+      "qty_tilde_file",
+      "qty_comma_file",
+      "qty_plus_file",
+      "qty_asterisk_file",
+      "qty_hashtag_file",
+      "qty_dollar_file",
+      "qty_percent_file",
+      "file_length",
+      "qty_dot_params",
+      "qty_hyphen_params",
+      "qty_underline_params",
+      "qty_slash_params",
+      "qty_questionmark_params",
+      "qty_equal_params",
+      "qty_at_params",
+      "qty_and_params",
+      "qty_exclamation_params",
+      "qty_space_params",
+      "qty_tilde_params",
+      "qty_comma_params",
+      "qty_plus_params",
+      "qty_asterisk_params",
+      "qty_hashtag_params",
+      "qty_dollar_params",
+      "qty_percent_params",
+      "params_length",
+      "tld_present_params",
+      "qty_params",
+      "domain_spf",
+      "asn_ip",
+      "time_domain_activation",
+      "time_domain_expiration",
+      "qty_ip_resolved",
+      "ttl_hostname",
+      "qty_redirects",
+      "url_google_index",
+      "domain_google_index"
+    ],
+    "checks": [
+      "all source rows assigned once",
+      "predictor groups disjoint",
+      "40-60% balance overall and in every split",
+      "numeric schema and binary target validated",
+      "source preserved"
+    ],
+    "trained": false
+  },
+  "selection": "training-only grouped CV AP, same three folds; default thresholds",
+  "final_test_access": false,
+  "website_changed": false,
+  "report_status": "historical three-model paper remains historical; extension results are separate"
+}

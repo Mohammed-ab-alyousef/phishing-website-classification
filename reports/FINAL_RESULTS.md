@@ -1,5 +1,7 @@
 # Results and methodology — completed project
 
+This file preserves the historical three-model test evaluation. The newer [all-classifier development comparison](classification_expansion/RESULTS.md) covers 11 families and is reported separately; it does not replace these held-out test results.
+
 ## Task and data
 
 Classify a precomputed website feature vector as legitimate (0) or phishing (1). Published small variant: 58,645 rows, 111 source predictors, 52.26% phishing and 47.74% legitimate. Source balance was not manufactured locally. This benchmark distribution does not represent real deployment prevalence.

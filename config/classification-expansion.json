@@ -1,0 +1,24 @@
+{
+  "notebook": "notebooks/All_Classification_Colab.ipynb",
+  "families": [
+    "Bagging",
+    "Decision Tree",
+    "Gradient Boosting",
+    "KNN",
+    "Logistic Regression",
+    "MLP",
+    "Naive Bayes",
+    "Perceptron",
+    "Random Forest",
+    "SGDClassifier",
+    "SVM"
+  ],
+  "full_training_configurations": 14,
+  "bounded_configurations": 12,
+  "cv_folds": 3,
+  "training_rows": 35187,
+  "validation_rows": 11730,
+  "historical_test_locked": true,
+  "selection": "grouped training CV AP among converged full-training configurations",
+  "website_changes": false
+}

@@ -21,3 +21,5 @@ Thumbs.db
 reports/*-run.log
 work/
 .streamlit/secrets.toml
+
+/classification_expansion_outputs.zip

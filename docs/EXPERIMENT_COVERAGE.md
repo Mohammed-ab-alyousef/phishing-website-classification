@@ -1,6 +1,6 @@
 # Experiment completion index
 
-All 83 planned identifiers are mapped below. “Completed or explicitly adapted” does not mean every method was stacked into the winner. Diagnostics, bounded searches and synthetic teaching demonstrations retain separate scopes. Main classifiers remain the approved three.
+All 83 planned identifiers are mapped below. “Completed or explicitly adapted” does not mean every method was stacked into the winner. Diagnostics, bounded searches and synthetic teaching demonstrations retain separate scopes. This index describes the original three-model study. The subsequent [classification expansion](CLASSIFICATION_EXPANSION.md) adds all 11 lab classifier families in 26 executed configurations.
 
 | ID | Actual scope | Evidence |
 |---|---|---|

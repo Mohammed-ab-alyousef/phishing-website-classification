@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "full_training_configurations": 14,
+  "bounded_configurations": 12,
+  "classifier_families": [
+    "Bagging",
+    "Decision Tree",
+    "Gradient Boosting",
+    "KNN",
+    "Logistic Regression",
+    "MLP",
+    "Naive Bayes",
+    "Perceptron",
+    "Random Forest",
+    "SGDClassifier",
+    "SVM"
+  ],
+  "development_selected_model": "Random Forest",
+  "selection": "highest training-only three-fold grouped CV AP among converged full-training models",
+  "final_test_access": false,
+  "original_three_model_test_results_replaced": false,
+  "note": "Do not mix the bounded kernel table with the full-training leaderboard. Validation results are development diagnostics."
+}
