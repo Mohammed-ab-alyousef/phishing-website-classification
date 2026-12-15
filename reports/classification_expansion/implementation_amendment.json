@@ -1,5 +1,0 @@
-{
-  "affected_setting": "ovo",
-  "reason": "OneVsOneClassifier converts DataFrame input to ndarray. Preparation now occurs inside the outer training fold before the OvO classifier. No hyperparameter or data-membership changes; unaffected completed results retained.",
-  "changed_before_affected_setting_successful_execution": true
-}

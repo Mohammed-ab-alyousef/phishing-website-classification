@@ -1,7 +1,0 @@
-# Portable inference environment. Matches the versions used to save the models.
-numpy==2.5.4
-pandas==3.1.1
-scipy==1.18.1
-scikit-learn==1.9.1
-imbalanced-learn==0.14.2
-joblib==1.6.0

@@ -1,6 +1,0 @@
-{
-  "bootstrap_trees": 30,
-  "distinct_roots": 2,
-  "holdout_majority_agreement_mean": 0.9218750000000002,
-  "scope": "bounded training group holdout"
-}

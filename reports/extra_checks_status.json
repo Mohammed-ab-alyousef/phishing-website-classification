@@ -1,8 +1,0 @@
-{
-  "status": "completed",
-  "exhaustive_subsets": 63,
-  "per_model_folds": 3,
-  "exhaustive_rows": 300,
-  "tree_bootstraps": 30,
-  "test_seen": false
-}
